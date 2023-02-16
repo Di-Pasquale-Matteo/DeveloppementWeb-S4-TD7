@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">  
+    <title>Tester le réactif</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css"> 
+    <script src="js/reactive.js" defer> </script>
+    <script src="js/cuboid.js" defer> </script>
+  </head>
+  <body>
+    <h1>Volume: <span data-textval="volume"></span>m³</h1>
+    <p>Length: <span data-textval="cuboid.length"></span>m
+      <button onclick="addToLength(-1)">-</button>
+      <button onclick="addToLength(1)">+</button>
+    </p>
+    <p>Width: <span data-textval="cuboid.width"></span>m
+      <button onclick="addToWidth(-1)">-</button>
+      <button onclick="addToWidth(1)">+</button>
+    </p>
+    <p>Height: <span data-textval="cuboid.height"></span>m
+      <button onclick="addToHeight(-1)">-</button>
+      <button onclick="addToHeight(1)">+</button>
+    </p>
+    <div id="yellowRectangle" data-style="dimensionDuRectangle()"></div>
+  </body>
+</html> 

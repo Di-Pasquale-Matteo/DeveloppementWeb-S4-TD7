@@ -1,0 +1,23 @@
+*{
+  font-size:40px;
+}
+
+body{
+  display:flex;
+}
+main{
+  padding: 30px 80px;
+}
+.line{
+  display:flex;
+}
+
+.square{
+  width:150px;
+  height:150px;
+  border:solid black 2px;
+  font-size:150px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}

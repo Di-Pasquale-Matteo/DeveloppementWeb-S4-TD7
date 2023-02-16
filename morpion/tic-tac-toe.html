@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">   
+    <script src="js/reactiveMinified.js" defer> </script>
+    <script src="js/tic-tac-toe.js" defer> </script>
+    <link href="css/tic-tac-toe.css" rel="stylesheet">
+    <title>Tester le réactif</title>
+  </head>
+  <body>
+    <main>
+      <div class="line">
+        <div class="square" data-textval="game.board[0]" onclick="play(0)"></div>
+        <div class="square" data-textval="game.board[1]" onclick="play(1)"></div>
+        <div class="square" data-textval="game.board[2]" onclick="play(2)"></div>
+      </div>
+      <div class="line">
+        <div class="square" data-textval="game.board[3]" onclick="play(3)"></div>
+        <div class="square" data-textval="game.board[4]" onclick="play(4)"></div>
+        <div class="square" data-textval="game.board[5]" onclick="play(5)"></div>
+      </div>
+      <div class="line">
+        <div class="square" data-textval="game.board[6]" onclick="play(6)"></div>
+        <div class="square" data-textval="game.board[7]" onclick="play(7)"></div>
+        <div class="square" data-textval="game.board[8]" onclick="play(8)"></div>
+      </div>
+    </main>
+    <aside>
+      <p>Next player is: <span data-textval="game.nextPlayer"></span></p>
+      <p>The winner is: <span data-textval="game.winner"></span> <p> 
+      <p><button onclick="restart()">Restart</button> </p>
+      <p>Actuellement au round <span data-textval="game.roundNumber+1"></span> <p> 
+    </aside>
+  </body>
+</html> 
