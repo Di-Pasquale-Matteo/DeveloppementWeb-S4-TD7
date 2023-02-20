@@ -159,7 +159,7 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
     C'est-à-dire que je peux écrire quelque chose de la forme 
     
     ```js
-        monObjetReactif.maPropriété = nouvelleValeur;
+      monObjetReactif.maPropriété = nouvelleValeur;
     ```
     mais pas
     
@@ -215,9 +215,9 @@ On va donc afficher des boutons pour les rounds précédents qui permettent de r
 1. On va commencer par ajouter les boutons. Pour cela, ajoutez le code suivant dans le HTML à la fin du aside.
 
 	```html
-    	<p>Revenir en arrière au round:
-          <span data-htmlval="backRoundButtons()"></span>
-    	</p>
+  <p>Revenir en arrière au round:
+      <span data-htmlval="backRoundButtons()"></span>
+  </p>
 	```
 	Remarquez que cette fois, nous utilisons `htmlval` au lieu de `testval`, la différence est que le résultat de l'expression va être mis dans le `innerHTML` au lieu du `textContent` ce qui nous permet de mettre du HTML qui serra interprété. Regardez ce qu'il se passe avec cette version de la fonction
 	```js
