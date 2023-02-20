@@ -381,15 +381,15 @@ Nous allons donc devoir détecter les dépendances correctement. En effet, la mi
 
 1.	Commentez la ligne de cuboid.js qui pose un problème pour le moment (le volume ne s'affiche plus, mais le reste fonctionne à nouveau). Vous pouvez la décommenter à la fin de chaque question pour comprendre ce qu'il se passe, mais recommentez la ensuite.
 
-1.   Créez la fonction suivante :
+1.  Créez la fonction suivante :
 
-	```js
-  	function registerEffect(effect, target, key){
-        console.log("on enregistre un effet sur la clef " +key);
-        registeredEffects.add(effect);
-  	}
-	```
-	et remplacer la ligne correspondante de la fonction `applyAndRegister` par un appel à `registerEffect(effect, null, null)`.
+    ```js
+      function registerEffect(effect, target, key){
+          console.log("on enregistre un effet sur la clef " +key);
+          registeredEffects.add(effect);
+      }
+    ```
+    et remplacer la ligne correspondante de la fonction `applyAndRegister` par un appel à `registerEffect(effect, null, null)`.
     
 Notre objectif va maintenant être de :
 
