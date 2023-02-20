@@ -215,9 +215,9 @@ On va donc afficher des boutons pour les rounds précédents qui permettent de r
 1. On va commencer par ajouter les boutons. Pour cela, ajoutez le code suivant dans le HTML à la fin du aside.
 
 	```html
-  <p>Revenir en arrière au round:
-      <span data-htmlval="backRoundButtons()"></span>
-  </p>
+      <p>Revenir en arrière au round:
+          <span data-htmlval="backRoundButtons()"></span>
+      </p>
 	```
 	Remarquez que cette fois, nous utilisons `htmlval` au lieu de `testval`, la différence est que le résultat de l'expression va être mis dans le `innerHTML` au lieu du `textContent` ce qui nous permet de mettre du HTML qui serra interprété. Regardez ce qu'il se passe avec cette version de la fonction
 	```js
@@ -381,7 +381,7 @@ Nous allons donc devoir détecter les dépendances correctement. En effet, la mi
 
 1.	Commentez la ligne de cuboid.js qui pose un problème pour le moment (le volume ne s'affiche plus, mais le reste fonctionne à nouveau). Vous pouvez la décommenter à la fin de chaque question pour comprendre ce qu'il se passe, mais recommentez la ensuite.
 
-1.   Créez la fonction suivante
+1.   Créez la fonction suivante :
 
 	```js
   	function registerEffect(effect, target, key){
