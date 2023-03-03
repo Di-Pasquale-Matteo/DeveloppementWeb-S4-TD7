@@ -1,4 +1,6 @@
 #yellowRectangle{
   background-color:yellow;
   display:block;
+  width:100px;
+  height:80px;
 }

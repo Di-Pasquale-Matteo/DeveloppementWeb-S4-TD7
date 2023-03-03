@@ -4,23 +4,22 @@
     <meta charset="utf-8">  
     <title>Tester le réactif</title>
     <link rel="stylesheet" type="text/css" href="css/style.css"> 
-    <script src="js/reactive.js" defer> </script>
-    <script src="js/cuboid.js" defer> </script>
+    <script type="module" src="js/cuboid.js" defer> </script>
   </head>
   <body>
-    <h1>Volume: <span data-textval="volume"></span>m³</h1>
-    <p>Length: <span data-textval="cuboid.length"></span>m
-      <button onclick="addToLength(-1)">-</button>
-      <button onclick="addToLength(1)">+</button>
+    <h1>Volume: <span data-textfun="cuboid.getVolume()"></span>m³</h1>
+    <p>Length: <span data-textvar="cuboid.length"></span>m
+      <button data-onclick="cuboid.decrLength()">-</button>
+      <button data-onclick="cuboid.incrLength()">+</button>
     </p>
-    <p>Width: <span data-textval="cuboid.width"></span>m
-      <button onclick="addToWidth(-1)">-</button>
-      <button onclick="addToWidth(1)">+</button>
+    <p>Width: <span data-textvar="cuboid.width"></span>m
+      <button data-onclick="cuboid.decrWidth()">-</button>
+      <button data-onclick="cuboid.incrWidth()">+</button>
     </p>
-    <p>Height: <span data-textval="cuboid.height"></span>m
-      <button onclick="addToHeight(-1)">-</button>
-      <button onclick="addToHeight(1)">+</button>
+    <p>Height: <span data-textvar="cuboid.height"></span>m
+      <button data-onclick="cuboid.decrHeight()">-</button>
+      <button data-onclick="cuboid.incrHeight()">+</button>
     </p>
-    <div id="yellowRectangle" data-style="dimensionDuRectangle()"></div>
+    <div id="yellowRectangle" data-stylefun="cuboid.dimensionDuRectangle"></div>
   </body>
 </html> 

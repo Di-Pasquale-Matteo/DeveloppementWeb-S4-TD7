@@ -4,21 +4,21 @@
     <meta charset="utf-8">  
     <title>Tester le réactif</title>
     <link rel="stylesheet" type="text/css" href="css/style.css"> 
-    <script src="js/cuboid.js" defer> </script>
+    <script type="text/javascript" src="js/cuboid.js" defer> </script>
   </head>
   <body>
     <h1>Volume: <span id="volume">24</span>m³</h1>
     <p>Length: <span id="cuboidLength">2</span>m
-      <button onclick="addToLength(-1)">-</button>
-      <button onclick="addToLength(1)">+</button>
+      <button onclick="cuboid.decrLength()">-</button>
+      <button onclick="cuboid.incrLength()">+</button>
     </p>
     <p>Width: <span id="cuboidWidth">3</span>m
-      <button onclick="addToWidth(-1)">-</button>
-      <button onclick="addToWidth(1)">+</button>
+      <button onclick="cuboid.decrWidth()">-</button>
+      <button onclick="cuboid.incrWidth()">+</button>
     </p>
     <p>Height: <span id="cuboidHeight">4</span>m
-      <button onclick="addToHeight(-1)">-</button>
-      <button onclick="addToHeight(1)">+</button>
+      <button onclick="cuboid.decrHeight()">-</button>
+      <button onclick="cuboid.incrHeight()">+</button>
     </p>
     <div id="yellowRectangle"></div>
   </body>
