@@ -252,11 +252,11 @@ On pourrait facilement améliorer notre morpion en enrichissant un peu notre CSS
 
 # Écrire notre bibliothèque réactive
 
-Nous allons maintenant travailler dans le dossier reactiveLib qui contient une correction du premier exercice, mais avec une version quasiment vide de la bibliothèque réactive.
-L'objectif est de compléter ce fichier `reactif.js` pour que l'exemple fonctionne correctement.
+Nous allons maintenant travailler dans le dossier reactiveLib qui contient une correction du premier exercice sur le cuboid.
+Le fichier `cuboid.js` contient la correction de l'exercice, mais notre but va être de compléter la bilbiothèque qui est contenue dans le fichier `reactive.js`. 
 Vous allez principalement modifier ce fichier, mais prenez le temps d'expérimenter dans la console pour bien comprendre ce que vous faites.
 
-1.  Commencez par vérifier que la page fonctionne. Puis remplacez la ligne
+1.  Commencez par vérifier que la page fonctionne pour l'instant. Puis remplacez la ligne
 
 	```js
   	import {applyAndRegister, reactive, startReactiveDom} from "./reactiveMinified.js";
@@ -266,10 +266,10 @@ Vous allez principalement modifier ce fichier, mais prenez le temps d'expérimen
 	```js
   	import {applyAndRegister, reactive, startReactiveDom} from "./reactive.js";
 	```
-	pour pouvoir commencer à écrire votre version de la bibliothèque. Que constatez-vous ?
+	pour pouvoir commencer à écrire votre version de la bibliothèque dans le fichier `reactive.js`. Que constatez-vous ?
 
-1.  L'erreur obtenue nous indique qu'on essaie d'importer des variables de `reactive.js` qui ne sont pas exportées par `reactif.js`. Hors, le concept des modules est justement que seuls les variables exportées dans un fichier sont importables dans un autre fichier. On va donc devoir exporter nos trois fonctions dans le fichier `reactive.js`.
-	Pour cela, on peut simplement ajouter à la fin du fichier la ligne
+1.  L'erreur obtenue nous indique que dans `cuboid.js` on essaie d'importer des variables qui ne sont pas exportées par `reactive.js`. Hors, le concept des modules est justement que seules les variables exportées dans un fichier sont importables dans un autre fichier. On va donc devoir exporter nos trois fonctions dans le fichier `reactive.js`.
+	Pour cela, on peut simplement ajouter à la fin du fichier `reactive.js` la ligne
     
 
 	```js
@@ -320,13 +320,13 @@ La valeur de l'attribut `data-truc` est accessible en JavaScript en écrivant `m
     
 	Vous connaissez le fonctionnement de `addEventListener` et vous devriez donc être en mesure de comprendre ces quelques lignes.    
 
-1.  Essayez de faire la même chose pour `data-fun`. Listez tous les éléments du DOM qui ont un attribut `data-textvar` et remplissez leur `textContent` avec le résultat de la fonction.
+1.  Essayez de faire la même chose pour `data-textfun`. Listez tous les éléments du DOM qui ont un attribut `data-textfun` et remplissez leur `textContent` avec le résultat de la fonction.
 	Vérifiez que votre solution fonctionne : le volume devrait maintenant s'afficher correctement au chargement de la page.
     
 
 1.  Normalement, votre code permet d'initialiser le textContent des différents `data-textfun`.
 	Nous aimerions bien faire plus que l'initialisation, mais que cette instruction soit réappliquée dès qu'une des dépendances réactives est modifiée.
-	Pour cela, on va utiliser `applyAndRegister`, ce qui devrait donner le code suivant :
+	Pour cela, on va utiliser `applyAndRegister`, ce qui devrait donner le code suivant (avec en bonus la correction pour `data-textvar`):
  	 
 	```js
   	for (let rel of document.querySelectorAll("[data-textfun]")){
@@ -399,25 +399,46 @@ Pour des raisons techniques, une meilleure version du code précédent est la su
     };
     let monObjet = new Proxy ({a:4, b:7}, handler);
   ```
-  D'abord, un setter doit renvoyer le résultat de la valeur affectée à la propriété. Sans rentrer dans les détails, utiliser receiver et Reflect.set permet un meilleur comportement dans un certain nombres de cas (***TODO, notamment si le setter de l'objet en argument avait déjà été modifié et utilise this. Retirer ce bout, et se contenter de ` target[key] = value; return target[key];` dans le TD ??***).
+  D'abord, un setter doit renvoyer le résultat de la valeur affectée à la propriété. Sans rentrer dans les détails, utiliser receiver et Reflect.set permet un meilleur comportement dans un certain nombres de cas particuliers (***TODO, par exemple, si le setter de l'objet en argument avait déjà été modifié et utilise this. Retirer ce bout, et se contenter de ` target[key] = value; return target[key];` dans le TD ??***).
 
-1.  Nous allons stocker l'ensemble des effets enregistrés dans un ensemble (un [set](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Set)).
-    On crée un set vide avec l'instruction `const monSet = new Set();`, on ajoute un élément avec l'instruction `monSet.add(monel)` et on peut parcourir le contenu d'un set avec la boucle `for (let item of monSet){...}`.
-    Déclarez une variable `registeredEffects` qui contient un set vide en haut du fichier et ajouter une ligne à la fonction applyAndRegister pour qu'elle enregistre la fonction `effect` à  `registeredEffects`.
+Pour notre première version, nous allons stocker l'ensemble des effets enregistrés dans un ensemble (un [set](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Set)).
+On crée un set vide avec l'instruction `const monSet = new Set();`, on ajoute un élément avec l'instruction `monSet.add(monel)` et on peut parcourir le contenu d'un set avec la boucle `for (let item of monSet){...}`.
+Voici un pseudo-code de la stratégie que nous allons utiliser.
+
+```pseudocode
+	registeredEffects: l'ensemble des effets "réactifs"
+
+	function applyAndRegiste(effect){
+			applique effect une première fois et l'ajoute à registeredEffects
+	}
+
+	function trigger(){
+			parcours registeredEffects pour appliquer tous les effets enregistrés.
+	}
+	
+	reactive(passiveObject, name){
+			crée reactiveObject  un proxy de passiveObject qui va appeler trigger pour réapliquer les effets dès qu'un setter de reactiveObject est appelé
+			enregistre reactiveObject sous le nom name dans objectByName
+			renvoie reactiveObject	
+	}
+
+```
+
+1.	Déclarez une variable globale `registeredEffects` qui contient un set vide en haut du fichier et ajouter une ligne à la fonction `applyAndRegister` pour qu'elle ajoute la fonction `effect` à  `registeredEffects`.
     
-1.  Écrivez une fonction `trigger()` qui exécute toutes les fonctions enregistrées dans `registeredEffects` (on pourra utiliser la boucle for of).
+1.	Écrivez une fonction `trigger()` qui exécute toutes les fonctions enregistrées dans `registeredEffects`. Il suffit d'utiliser la boucle for of pour parcourir toutes les fonctions contenues dans `registeredEffects` et des les appliquer une-par-une.
 
 	Pour tester, ajouter temporairement la ligne
 `window.trigger=trigger;` après la définition de `trigger` (elle nous donne accès à `trigger` en dehors du module dans la console). Appuyez sur plusieurs boutons de votre page, puis exécutez `trigger()` dans la console, et, si tout fonctionne, l'appel à `trigger` devrait mettre la page à jour.
     
 1.  Il faut maintenant que `trigger` soit appelée automatiquement dès qu'une propriété d'un objet réactif change.
-	C'est là que proxy intervient. Modifiez la fonction `reactive`en s'inspirant de l'exemple de proxy précédent pour qu'elle :
-	- définisse un handler dont le setter appel `trigger` après chaque modification d'une propriété,
-	- crée dans un variable `reactiveObjet` un proxy de `passiveObjet` avec le handler,
-	- enregistre `reactiveObjet` dans `objectByName` (au lieu de `passiveObject`),
-	- renvoie `reactiveObjet`.
+	C'est là que proxy intervient. Modifiez la fonction `reactive` en s'inspirant de l'exemple de proxy précédent pour qu'elle :
+	-  définisse un handler dont le setter appel `trigger` après chaque modification d'une propriété,
+	-  crée dans un variable `reactiveObjet` un proxy de `passiveObjet` avec le handler,
+	-  enregistre `reactiveObjet` dans `objectByName` (jusqu'à maintenant elle enregistrait `passiveObject`),
+	-  renvoie `reactiveObjet`.
     
-	Attention, dans le setter, à bien faire l'appel à `trigger` après la mise à jour de la valeur (sinon, on va mettre à jour la page avant de changer la valeur). Attention à bien changer la valeur du return.
+	Attention, dans le setter, à bien faire l'appel à `trigger` **après** la mise à jour de la valeur (sinon, on va mettre à jour la page avant de changer la valeur). Attention à bien  faire un return de `reactiveObject`.
     
 Ça y est, notre site fonctionne ! Profitez du moment... mais pas trop longtemps, car nous allons voir qu'il y a encore un gros problème.
 
