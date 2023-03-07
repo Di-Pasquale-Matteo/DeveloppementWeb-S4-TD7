@@ -440,7 +440,7 @@ Voici un pseudo-code de la stratégie que nous allons utiliser.
     
 	Attention, dans le setter, à bien faire l'appel à `trigger` **après** la mise à jour de la valeur (sinon, on va mettre à jour la page avant de changer la valeur). Attention à bien  faire un return de `reactiveObject`.
     
-Ça y est, notre site fonctionne ! Profitez du moment... mais pas trop longtemps, car nous allons voir qu'il y a encore un gros problème.
+Ça y est, notre site fonctionne ! Prenez le temps de vérifier que vous comprenez ce que vous avez fait et profitez du moment... mais pas trop longtemps, car nous allons voir qu'il y a encore un gros problème.
 
 ## Détecter les dépendances
 Avec la version actuelle de notre bibliothèque, dès qu'une propriété d'un objet réactif change, on réapplique tous les effets enregistrés.
@@ -528,7 +528,7 @@ Il faut décider comment on va stocker les dépendances. On a besoin de garder p
       	...
   	}
 	```
-	Réécrivez `registerEffect` pour qu'elle ajoute `registeringEffect` au set `objetDependencies.get(target).get(key)`.
+	Modifiez `registerEffect` pour qu'elle ajoute `registeringEffect` au set `objetDependencies.get(target).get(key)`.
 	Attention, il faut d'abord vérifier si `objetDependencies.get(target).get(key)` est bien définie (sinon il est `undefined` et il faut l'initialiser avec l'instruction `objetDependencies.get(target).set(key, new Set());`).
 
 1.  Modifiez ensuite `trigger`, pour qu'elle prenne deux arguments `trigger(target, key)` et qu'elle applique tous les effets enregistrés dans le set `objetDependencies.get(target).get(key)`. Attention, à vérifier que le set est définie (si il est `undefined` c'est qu'il est vide donc il n'y a rien à faire, on peut donc simplement `return;` dans ce cas). Il faut ensuite modifier l'appel à `trigger` dans `reactive` pour lui fournir target et key. On peut finalement retirer la variable `registeredEffects` qui ne sert plus à rien. Vérifiez que tout fonctionne.
