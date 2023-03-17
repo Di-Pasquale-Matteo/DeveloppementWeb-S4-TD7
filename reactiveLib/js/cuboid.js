@@ -8,24 +8,31 @@ let cuboid = reactive({
     return this.length * this.width * this.height;
   },
   incrLength: function (){
-    console.log("la longueur augmente.");
     this.length++;
+    console.log(`la longueur augmente, sa nouvelle valeur est ${this.length}.`);
   },
   decrLength: function (){
-    console.log("la longueur diminue.");
-    this.length--;
+    this.length--;    
+    console.log(`la longueur diminue, sa nouvelle valeur est ${this.length}.`);
+
   },
   incrWidth: function (){
-    this.width++;
+    this.width++;   
+    console.log(`la largeur augmente, sa nouvelle valeur est ${this.width}.`);
   },
   decrWidth: function (){
-    this.width--;
+    this.width--;    
+    console.log(`la largeur diminue, sa nouvelle valeur est ${this.width}.`);
+
   },
   incrHeight: function (){
     this.height++;
+    console.log(`la hauteur augmente, sa nouvelle valeur est ${this.height}.`);
   },
   decrHeight: function (){
-    this.height--;
+    this.height--;   
+    console.log(`la hauteur diminue, sa nouvelle valeur est ${this.height}.`);
+
   },
   dimensionDuRectangle: function() {
     return {width: this.width *10+'px', height:this.height*10+'px'};
