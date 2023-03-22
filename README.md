@@ -560,6 +560,7 @@ Vous pouvez aussi définir vos propres `data-truc` qui pourraient permettre de r
 
 **data-reactiveInput:**
 Il est assez simple d'ajouter un attribut qui permet de lier le contenu d'une variable à un champ de texte `input`. Le fonctionnement est proche de celui de data-onclick. On peut utiliser un `listener` pour détecter le changement de valeur de l'`input` et recopier la nouvelle valeur de l'`input` dans la bonne variable.
+Pour tester votre version de `data-reactiveInput` vous pouvez par exemple écrire une page qui contient un champ de text input et affiche en continue le même texte, mais sans les voyelles.
 
 Vous pourriez aussi rajouter un certain nombre de tests et de messages d'erreurs (par exemple, pour vérifier que les attributs dans le dataset ont le bon format).
 
