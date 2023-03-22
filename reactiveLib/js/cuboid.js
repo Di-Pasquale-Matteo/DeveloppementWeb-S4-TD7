@@ -14,7 +14,6 @@ let cuboid = reactive({
   decrLength: function (){
     this.length--;    
     console.log(`la longueur diminue, sa nouvelle valeur est ${this.length}.`);
-
   },
   incrWidth: function (){
     this.width++;   
@@ -23,7 +22,6 @@ let cuboid = reactive({
   decrWidth: function (){
     this.width--;    
     console.log(`la largeur diminue, sa nouvelle valeur est ${this.width}.`);
-
   },
   incrHeight: function (){
     this.height++;
@@ -32,12 +30,11 @@ let cuboid = reactive({
   decrHeight: function (){
     this.height--;   
     console.log(`la hauteur diminue, sa nouvelle valeur est ${this.height}.`);
-
   },
   dimensionDuRectangle: function() {
     return {width: this.width *10+'px', height:this.height*10+'px'};
   }
-}, "cuboid")
+}, "cuboid");
   
 // applyAndRegister(()=>{cuboid.volume = cuboid.length * cuboid.width * cuboid.height});
 
