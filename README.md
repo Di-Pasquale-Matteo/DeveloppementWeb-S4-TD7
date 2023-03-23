@@ -414,14 +414,14 @@ function trigger(){
 
 function reactive(passiveObject, name) {
     // 1. crée un reactiveObject à partir de passiveObject: son rôle est d'appeler trigger pour
-    //    apliquer tous les effets réactifs enregistrés dès qu'il est modifié ;
+    //    appliquer tous les effets réactifs enregistrés dès qu'il est modifié ;
     // 2. enregistre reactiveObject sous le nom name dans objectByName ;
     // 3. renvoie reactiveObject.
 }
 ```
 
 
-1.	Déclarez en haut du fichier une variable globale `registeredEffects` qui contient au début un set vide. Ajouter une ligne à la fonction `applyAndRegister` pour qu'elle ajoute la fonction `effect` à `registeredEffects`.
+1.	Déclarez en haut du fichier `registeredEffects`, une variable globale qui contient au début un set vide. Ajouter une ligne à la fonction `applyAndRegister` pour qu'elle ajoute la fonction `effect` à `registeredEffects`.
     
 1.	Écrivez la fonction `trigger()` qui exécute toutes les fonctions enregistrées dans `registeredEffects`. Il suffit d'utiliser la boucle `for of` pour parcourir toutes les fonctions contenues dans `registeredEffects` et de les appliquer une-par-une.
 
@@ -480,6 +480,21 @@ On a bien détecté que le setter avait été appelé, mais la valeur de `monObj
    Vérifiez que l'on peut maintenant changer la valeur de `monObjet.a` et
    `monObjet.b`. 
 
+4.  En fait, un setter doit normalement renvoyer un booléen qui indique si l'opération s'est déroulé correctement. On va donc plutôt utiliser la version suivante.
+
+	```js
+	const handler ={
+		set(target, key, value){
+			console.log("la propriété "+key+ " prend la valeur "+ value
+			+ " et son ancienne valeur était "+target[key]);
+			// semblable à const result = (target[key]=value);
+			target[key] = value;
+			return true;  
+		},
+	};
+	let monObjet = new Proxy ({a:4, b:7}, handler);
+	```
+
  <!--   
 Pour des raisons techniques, une meilleure version du code précédent est la
 suivante :
@@ -497,7 +512,7 @@ const handler ={
 let monObjet = new Proxy ({a:4, b:7}, handler);
 ```
 
-D'abord, il est souhaitable qu'un setter renvoie le résultat de l'affectation. Sans rentrer dans les détails, utiliser `receiver` et `Reflect.set` permet un meilleur comportement dans un certain nombre de cas particuliers (par exemple, si le setter de l'objet en argument avait déjà été modifié et utilise this. ).
+On renvoie vraiment le bon booléen. De plus, utiliser `receiver` et `Reflect.set` permet un meilleur comportement dans un certain nombre de cas particuliers (par exemple, si le setter de l'objet en argument avait déjà été modifié et utilise this. ).
 
 
 Vu que notre bibliothèque est imparfaite, enlevons ce bout si il résout un problème que nous ne rencontrerons pas 
