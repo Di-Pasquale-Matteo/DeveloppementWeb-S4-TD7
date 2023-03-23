@@ -11,9 +11,10 @@ function reactive(passiveObject, name){
 
 function startReactiveDom(){
   for (let elementClickable of document.querySelectorAll("[data-onclick]")){
-    const [objet, methode, argument] = elementClickable.dataset.onclick.split(/[.()]+/);
+    const [nomObjet, methode, argument] = elementClickable.dataset.onclick.split(/[.()]+/);
     elementClickable.addEventListener('click', (event) => {
-      objectByName.get(objet)[methode](argument);
+      const objet = objectByName.get(nomObjet);
+      objet[methode](argument);
     })
   }
 }

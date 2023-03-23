@@ -34,7 +34,7 @@ let cuboid = reactive({
   dimensionDuRectangle: function() {
     return {width: this.width *10+'px', height:this.height*10+'px'};
   }
-}, "cuboid");
+}, "cuboidHTML");
   
 // applyAndRegister(()=>{cuboid.volume = cuboid.length * cuboid.width * cuboid.height});
 
