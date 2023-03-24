@@ -209,18 +209,19 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
 	
 	Maintenant que le problème est identifié, on sait qu'il va falloir écrire une ligne qui ressemble à `game.board = laNouvelleValeur;`. On va donc faire une copie du tableau, modifier cette copie, puis remplacer game.board par cette copie. Attention, on ne peut pas se contenter d'écrire `let newBoard = game.board;` pour faire la copie. Si on fait cela, `newBoard` ne contient pas une copie de `game.board`, mais contient exactement le même tableau. Il y a de nombreuses syntaxes pour faire une copie d'un tableau en JS, on peut utiliser par exemple le spread operator `let newBoard = [...game.board];` (avant ES6, on utilisait slice:  `let newBoard = game.board.slice();`). On peut finalement compléter, notre fonction `play`:
     
-<!--
-	***TODO commenter cette phrase*** Attention, il existe aussi des manières de modifier la valeur d'une propriété sans utiliser son setter, il faudra donc aussi s'interdire ces usages sur nos objets réactifs (par exemple attention au [spread opérateur](https://2ality.com/2016/10/rest-spread-properties.html#targets-with-setters), la syntaxe `objet= {...objet, ...lesTrucsÀChanger}` pose probablement des problèmes ici contrairement à `Object.assign(objet, lesTrucsÀChanger))`.
--->
 
-	```js
-	    game.play = function (i){
+    ```js
+        game.play = function (i){
       	    let newBoard = [...this.board];
       	    newBoard[i] = this.nextPlayer;
       	    this.board = newBoard;
-	    }
-	```
+        }
+    ```
 	Normalement, vous pouvez maintenant mettre des "O" partout dans le plateau.
+
+<!--
+	***TODO commenter cette phrase*** Attention, il existe aussi des manières de modifier la valeur d'une propriété sans utiliser son setter, il faudra donc aussi s'interdire ces usages sur nos objets réactifs (par exemple attention au [spread opérateur](https://2ality.com/2016/10/rest-spread-properties.html#targets-with-setters), la syntaxe `objet= {...objet, ...lesTrucsÀChanger}` pose probablement des problèmes ici contrairement à `Object.assign(objet, lesTrucsÀChanger))`.
+-->
 
 2. Ajoutez ce qu'il faut à la fin de la fonction `play` pour que `game.nextPlayer` alterne de valeur entre "O" et "X" après chaque coup. Vérifiez que tout fonctionne.
 
