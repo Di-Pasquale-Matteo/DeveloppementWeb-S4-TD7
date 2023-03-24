@@ -9,7 +9,7 @@ lang: fr
 ## TD4
 #### _Thème : Le réactif en JavaScript_
 
-Commencez par git clone le fork du TD que nous avons fait pour vous. Ce fork doit se trouver dans
+Commencez par faire un fork du TD puis de le cloner sur votre machine.
 **TODO**
 
 # INTRODUCTION
@@ -396,7 +396,7 @@ La valeur de l'attribut `data-truc` est accessible en JavaScript en écrivant `m
 	-->
 ## Enregistrement des effets et la fonction trigger
 
-Dans la suite, on appel **effets réactifs** les fonctions qu'on doit appeler quand une variable réactive change. 
+Dans la suite, on appelle **effets réactifs** les fonctions qu'on doit appeler quand une variable réactive change. 
 Pour notre première version du réactif, nous allons stocker l'ensemble des effets enregistrés dans un ensemble (un [set](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Set)).
 On crée un ensemble (`Set`) vide avec l'instruction `const monSet = new Set();`, on ajoute un élément avec l'instruction `monSet.add(nouvelElement)` et on peut parcourir le contenu d'un set avec la boucle `for (let element of monSet){...}`.
 Voici un pseudo-code de la stratégie que nous allons utiliser.
@@ -487,7 +487,6 @@ On a bien détecté que le setter avait été appelé, mais la valeur de `monObj
 		set(target, key, value){
 			console.log("la propriété "+key+ " prend la valeur "+ value
 			+ " et son ancienne valeur était "+target[key]);
-			// semblable à const result = (target[key]=value);
 			target[key] = value;
 			return true;  
 		},
