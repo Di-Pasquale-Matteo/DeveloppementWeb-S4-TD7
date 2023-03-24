@@ -10,7 +10,6 @@ lang: fr
 #### _Thème : Le réactif en JavaScript_
 
 Commencez par faire un fork du TD puis de le cloner sur votre machine.
-**TODO**
 
 # INTRODUCTION
 Les TDs de JavaScript vous ont offert une bonne vue d'ensemble de JS (même s'il y a de très nombreuses subtilités que nous n'avons pas pu aborder). En pratique, les sites web modernes utilisent très fréquemment des frameworks basés sur JS plutôt que le JS "nature" sans framework (aussi appelé "Vanilla JS"). On peut citer parmi les plus populaires React (Facebook...), Angular (Google...) et Vue (GitLab...). Une des fonctionnalités proposées par une grande partie de ces frameworks est la "réactivité", c'est-à-dire, la possibilité de lier une variable à un élément du DOM pour que quand la première variable change, cela déclenche automatiquement une mise à jour du DOM. De manière plus générale, on peut aussi lier une variable à une autre variable... 
@@ -207,9 +206,9 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
 	Hors, la deuxième expression utilise le getter de `monObjetReactif` sur `maPropriété`, puis le setter de `maPropriété` sur `maSousPropriété`.
 	Certaines bibliothèques réactives contournent ce problème en faisant le choix de détecter l'utilisation des getters de manière récursive. D'autres, comme la nôtre (ou React, par exemple), font le choix de rendre immuables les propriétés des objets réactifs. Cette solution peut couter cher en performance si elle nous force à créer de nouveaux gros objets dès qu'on veut modifier une propriété, mais elle permet d'économiser beaucoup de performance pour le calcul des dépendances.
 	Malheureusement, il n'y a pas de manière simple de vérifier que l'utilisateur respecte l'immuabilité des propriétés en JS natif, il va donc falloir le garder à l’esprit. ***Notre bibliothèque réactive ne fait des mises-à-jour que lorsqu'un setter est appelé.***
-
-	***TODO je vais probablement commenter cette phrase, je la laisse là pour les collègues :)*** Attention, il existe aussi des manières de modifier la valeur d'une propriété sans utiliser son setter, il faudra donc aussi s'interdire ces usages sur nos objets réactifs (par exemple attention au [spread opérateur](https://2ality.com/2016/10/rest-spread-properties.html#targets-with-setters), la syntaxe `objet= {...objet, ...lesTrucsÀChanger}` pose probablement des problèmes ici contrairement à `Object.assign(objet, lesTrucsÀChanger))`. ***TODO je vais commenter cette phrase, je la laisse là pour les collègues :)***
-
+<!--
+	***TODO commenter cette phrase*** Attention, il existe aussi des manières de modifier la valeur d'une propriété sans utiliser son setter, il faudra donc aussi s'interdire ces usages sur nos objets réactifs (par exemple attention au [spread opérateur](https://2ality.com/2016/10/rest-spread-properties.html#targets-with-setters), la syntaxe `objet= {...objet, ...lesTrucsÀChanger}` pose probablement des problèmes ici contrairement à `Object.assign(objet, lesTrucsÀChanger))`.
+-->
 	Maintenant que le problème est identifié, on sait qu'il va falloir écrire une ligne qui ressemble à `game.board = laNouvelleValeur;`. On va donc faire une copie du tableau, modifier cette copie, puis remplacer game.board par cette copie. Attention, on ne peut pas se contenter d'écrire `let newBoard = game.board;` pour faire la copie. Si on fait cela, `newBoard` ne contient pas une copie de `game.board`, mais contient exactement le même tableau. Il y a de nombreuses syntaxes pour faire une copie d'un tableau en JS, on peut utiliser par exemple le spread operator `let newBoard = [...game.board];` (avant ES6, on utilisait slice:  `let newBoard = game.board.slice();`). On peut finalement compléter, notre fonction `play`:
     
 	```js
