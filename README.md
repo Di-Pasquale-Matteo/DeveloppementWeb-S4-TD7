@@ -422,7 +422,7 @@ function reactive(passiveObject, name) {
 }
 ```
 
-Pour l'instant, on ne va pas modifier la fonction `reactive` dans votre fichier. Nous allons d'abord nous occuper des deux autres fonctions.
+Pour l'instant, on ne va pas s'intéresser à la fonction `reactive` qui est la plus compliquée, et on va garder celle qui est dans le fichier. Nous allons d'abord nous occuper des deux autres fonctions.
 
 1.	Déclarez en haut du fichier `registeredEffects`, une variable globale qui contient au début un set vide. Ajouter une ligne à la fonction `applyAndRegister` pour qu'elle ajoute la fonction `effect` à `registeredEffects`.
     
@@ -594,6 +594,7 @@ Cette partie est particulièrement délicate et astucieuse, prenez donc bien le 
         set(target, key, value){
             target[key] = value;
             trigger();
+			return true;
         },
     };
     ```
