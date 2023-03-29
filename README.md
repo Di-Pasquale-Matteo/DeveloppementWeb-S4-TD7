@@ -528,7 +528,7 @@ Vu que notre bibliothèque est imparfaite, enlevons ce bout si il résout un pro
 	-  renvoie `reactiveObjet`.
     
 	Attention, dans le setter, il faut faire l'appel à `trigger` **après** la mise à jour de la valeur (sinon, on va mettre à jour la page avant de changer la valeur). Attention aussi à bien faire un return de `reactiveObject`.
-    
+    Attention, il faut commenter dans cuboid.js l'appel à applyAndRegister afin d'éviter un appel récursif ;)
 Ça y est, notre site fonctionne ! Prenez le temps de vérifier que vous comprenez ce que vous avez fait et profitez du moment... mais pas trop longtemps, car nous allons voir qu'il y a encore un gros problème.
 
 
