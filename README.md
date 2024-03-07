@@ -96,7 +96,7 @@ Mettre les choses à faire dans des listes (à défaut de <div class="exercise">
 
 1. Afficher dans votre console le style du rectangle jaune pour vous remémorer le contenu de la propriété style.
 
-1. Commencez par retirer du JS les deux lignes qui changent le style. Ensuite, ajouter à notre objet cuboid la méthode suivante `monStyle: function() {return {width:'100px',height:'340px'};}` et ajouter l'attribut `data-stylefun="cuboidHTML.monStyle()"` à la balise du rectangle jaune. Si tout fonctionne bien, le rectangle jaune a maintenant les dimensions indiquées dans la variable `monStyle`, mais il ne change plus quand on modifie `width` et `height`. Attention, à ne pas supprimer l'id du rectangle cette fois puisqu'elle est aussi utilisée par le CSS.
+1. Commencez par retirer du JS les deux lignes qui changent le style. Ensuite, ajoutez à notre objet cuboid la méthode suivante `monStyle: function() {return {width:'100px',height:'340px'};}` et ajoutez l'attribut `data-stylefun="cuboidHTML.monStyle()"` à la balise du rectangle jaune. Si tout fonctionne bien, le rectangle jaune a maintenant les dimensions indiquées dans la variable `monStyle`, mais il ne change plus quand on modifie `width` et `height`. Attention, à ne pas supprimer l'id du rectangle cette fois puisqu'elle est aussi utilisée par le CSS.
 
 2. Remplacez la méthode monStyle par une fonction `dimensionDuRectangle` qui renvoie un style qui dépend des propriétés `width` et `height` du cuboid et utilisez le style dans la balise du rectangle jaune. Le site devrait fonctionner normalement à nouveau.
 
@@ -119,7 +119,7 @@ Ce qui explique les statistiques.
 
 Maintenant, d'autres bundler comme Vite renvoient vers des modules JS
 -->
-L'utilisation des modules sur le web reste pour l'instant assez limitée (d'après [Google](https://v8.dev/features/modules#adoption) seulement 8% des pages utilisent `<script type="module">`), mais ils gagnent tous de même en popularité (et ils sont aussi utilisés pour les usages JS hors du navigateur).
+L'utilisation des modules sur le web reste pour l'instant assez limitée (d'après [Google](https://v8.dev/features/modules#adoption) seulement 8% des pages utilisent `<script type="module">`), mais ils gagnent tout de même en popularité (et ils sont aussi utilisés pour les usages JS hors du navigateur).
 
 Attention, les navigateurs ont une forte tendance à garder les modules en cache. Ça implique un chargement plus efficace des pages, mais ça implique aussi qu'un simple `F5` pourrait ne pas rafraichir le JS, il faudra privilégier `ctrl+F5` qui met la page à jour en ignorant le cache.
 
