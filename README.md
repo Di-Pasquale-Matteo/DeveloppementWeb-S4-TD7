@@ -124,17 +124,17 @@ L'utilisation des modules sur le web reste pour l'instant assez limitée (d'apr�
 Attention, les navigateurs ont une forte tendance à garder les modules en cache. Ça implique un chargement plus efficace des pages, mais ça implique aussi qu'un simple `F5` pourrait ne pas rafraichir le JS, il faudra privilégier `ctrl+F5` qui met la page à jour en ignorant le cache.
 
 Pour inclure un module dans le HTML, on va utiliser le type `module` au lieu du type `text/javascript`.
-Le fichier HTML ainsi inclus pourra utiliser les mots clef `import` pour importer le contenu d'autre fichier. Il y a de nombreuses autres différences, les principales sont :
+Le fichier HTML ainsi inclus pourra utiliser le mot-clef `import` pour importer le contenu d'un autre fichier. Il y a de nombreuses autres différences, les principales sont :
 
-- le fichier sera interprété en [mode strict](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Strict_mode),
-- la portée du module est limitée au module (une variable globale définie dans un module n'est pas accessible dans le fichier HTML par exemple)
-- pas besoin d'utiliser l'attribut `defer`, car le chargement est automatiquement différé,
+- le fichier sera interprété en [mode strict](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Strict_mode) ;
+- la portée du module est limitée au module (une variable globale définie dans un module n'est pas accessible dans le fichier HTML par exemple) ;
+- pas besoin d'utiliser l'attribut `defer`, car le chargement est automatiquement différé ;
 - pour éviter de rencontrer des erreurs CORS (pour des raisons de sécurité), on ne pourra plus accéder à notre site en passant par `file://`, mais il faudra passer par un serveur web.
 
 Les deux principaux mots clefs liés aux modules sont `import` et `export` qui permettent de définir les fonctionnalités importées et exportées par un module.
 
 1.  Commencez par inclure `cuboid.js` dans le HTML en tant que module en changeant le type en `type="module"`.
-	Supprimez la ligne qui inclue le script `reactiveMinifiedNotModule` du HTML.
+	Supprimez la ligne qui inclut le script `reactiveMinifiedNotModule` du HTML.
 	On peut alors utiliser `import` dans notre fichier `cuboid.js`. Ajoutez en haut du fichier la ligne qui importe les trois fonctions qu'on utilise :
     
 	```js
@@ -205,7 +205,7 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
 	```
     
 	La raison est que notre bibliothèque ne détecte que `monObjetReactif` est modifié que si on appelle un setter pour modifier l'une de ses propriétés. 
-	Hors, la deuxième expression utilise le getter de `monObjetReactif` sur `maPropriété`, puis le setter de `maPropriété` sur `maSousPropriété`.
+	Or, la deuxième expression utilise le getter de `monObjetReactif` sur `maPropriété`, puis le setter de `maPropriété` sur `maSousPropriété`.
 	Certaines bibliothèques réactives contournent ce problème en faisant le choix de détecter l'utilisation des getters de manière récursive. D'autres, comme la nôtre (ou React, par exemple), font le choix de rendre immuables les propriétés des objets réactifs. Cette solution peut couter cher en performance si elle nous force à créer de nouveaux gros objets dès qu'on veut modifier une propriété, mais elle permet d'économiser beaucoup de performance pour le calcul des dépendances.
 	Malheureusement, il n'y a pas de manière simple de vérifier que l'utilisateur respecte l'immuabilité des propriétés en JS natif, il va donc falloir le garder à l’esprit. ***Notre bibliothèque réactive ne fait des mises-à-jour que lorsqu'un setter est appelé.***
 	
