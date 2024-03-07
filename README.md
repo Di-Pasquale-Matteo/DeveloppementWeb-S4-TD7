@@ -79,7 +79,7 @@ Pour le volume, la situation semble plus délicate. On pourrait ajouter une prop
 Nous allons utiliser une autre solution. Au lieu d'utiliser l'attribut `data-textvar`, on va utiliser l'attribut `data-textfun` qui met le résultat d'une fonction dans le `textContent`. La syntaxe est `data-textfun="monObjetReactif.maMéthode()"` (on peut aussi mettre un argument entre les parenthèses).
 Par exemple, on peut écrire une méthode volume de cuboid qui renvoie le volume du cuboid et l'utiliser dans le HTML `data-textfun="cuboidHTML.volume()"`.
 
-1. Faites-le, puis supprimer la fonction `setVolume()` et les appels à cette fonction. On peut aussi supprimer l'id `volume` du HTML ainsi que le contenu initial du span (24) qui sont devenus inutiles. Vérifiez que le site fonctionne toujours correctement.
+1. Faites-le, puis supprimez la fonction `setVolume()` et les appels à cette fonction. On peut aussi supprimer l'id `volume` du HTML ainsi que le contenu initial du span (24) qui sont devenus inutiles. Vérifiez que le site fonctionne toujours correctement.
 
 *Note :* Le travail de notre bibliothèque est de détecter automatiquement que le résultat de cette fonction dépend des trois propriétés de l'objet réactif cuboid et qu'il faut donc mettre à jour le contenu en rappelant la fonction dès que l'une des propriétés du cuboid change.
 
