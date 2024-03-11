@@ -15,7 +15,7 @@ https://gitlabinfo.iutmontp.univ-montp2.fr/r4.01-developpementweb/etu/votre_logi
 
 # INTRODUCTION
 Les TDs de JavaScript vous ont offert une bonne vue d'ensemble de JS (même s'il y a de très nombreuses subtilités que nous n'avons pas pu aborder). En pratique, les sites web modernes utilisent très fréquemment des frameworks basés sur JS plutôt que le JS "nature" sans framework (aussi appelé "Vanilla JS"). On peut citer parmi les plus populaires React (Facebook...), Angular (Google...) et Vue (GitLab...). Une des fonctionnalités proposées par une grande partie de ces frameworks est la "réactivité", c'est-à-dire, la possibilité de lier une variable à un élément du DOM pour que quand la première variable change, cela déclenche automatiquement une mise à jour du DOM. De manière plus générale, on peut aussi lier une variable à une autre variable... 
-_(changement d'une variable -> évènement -> action : modification DOM ou changement d'une autre variable)_
+_(changement d'une variable → évènement → action : modification DOM ou changement d'une autre variable)_
 
 Cela permet de séparer plus facilement la logique du site (ou de l'application) et la gestion de l'interface. Par exemple, dans une architecture MVC, la programmation réactive facilite les échanges entre vue et modèle. Vous avez déjà utilisé des mécanismes similaires en JavaFX (reposant sur les observables/observers), mais la stratégie d'implémentation sera différente ici.
 
@@ -71,7 +71,7 @@ Le premier de ces attributs est l'attribut `data-textvar="monObjetReactif.maVari
 Par exemple, on peut ajouter l'attribut `data-textvar="cuboidHTML.length"` à la balise `<span id="cuboidLength">` pour indiquer à notre bibliothèque que le contenu de ce span (le `textContent`) doit rester égal à `cuboid.length`.
 On peut alors supprimer la ligne des fonctions `incrLength` et `decrLength` qui met à jour ce span puisque c'est fait automatiquement.
 
-1. Faites-le, et vérifiez que le site continue de fonctionner. On peut aussi supprimer l'id du span qui est devenue inutile. On peut finalement supprimer du HTML le contenu initial du span puisqu'il est aussi automatiquement initialisé avec la valeur initiale de `cuboidHTML.length`.
+1. Faites-le, et vérifiez que le site continue de fonctionner. On peut aussi supprimer l'id du span qui est devenu inutile. On peut finalement supprimer du HTML le contenu initial du span puisqu'il est aussi automatiquement initialisé avec la valeur initiale de `cuboidHTML.length`.
 
 1. Faites la même chose pour width et height.
 
@@ -91,12 +91,12 @@ La valeur qu'on doit donner à cette variable est une fonction qui retourne un o
 
 <!-- 
 Remarque : 
-Mettre les choses à faire dans des listes (à défaut de <div class="exercise">) pour qu'on les voient bien 
+Mettre les choses à faire dans des listes (à défaut de <div class="exercise">) pour qu'on les voie bien 
 -->
 
 1. Afficher dans votre console le style du rectangle jaune pour vous remémorer le contenu de la propriété style.
 
-1. Commencez par retirer du JS les deux lignes qui changent le style. Ensuite, ajoutez à notre objet cuboid la méthode suivante `monStyle: function() {return {width:'100px',height:'340px'};}` et ajoutez l'attribut `data-stylefun="cuboidHTML.monStyle()"` à la balise du rectangle jaune. Si tout fonctionne bien, le rectangle jaune a maintenant les dimensions indiquées dans la variable `monStyle`, mais il ne change plus quand on modifie `width` et `height`. Attention, à ne pas supprimer l'id du rectangle cette fois puisqu'elle est aussi utilisée par le CSS.
+1. Commencez par retirer du JS les deux lignes qui changent le style. Ensuite, ajoutez à notre objet cuboid la méthode suivante `monStyle: function() {return {width:'100px',height:'340px'};}` et ajoutez l'attribut `data-stylefun="cuboidHTML.monStyle()"` à la balise du rectangle jaune. Si tout fonctionne bien, le rectangle jaune a maintenant les dimensions indiquées dans la variable `monStyle`, mais il ne change plus quand on modifie `width` et `height`. Attention, à ne pas supprimer l'id du rectangle cette fois puisque elle est aussi utilisée par le CSS.
 
 2. Remplacez la méthode monStyle par une fonction `dimensionDuRectangle` qui renvoie un style qui dépend des propriétés `width` et `height` du cuboid et utilisez le style dans la balise du rectangle jaune. Le site devrait fonctionner normalement à nouveau.
 
@@ -145,7 +145,7 @@ Les deux principaux mots clefs liés aux modules sont `import` et `export` qui p
 2.  Puisque `cuboid.js` est maintenant importé en tant que module, la variable cuboid n'existe que dans la portée du module et donc elle n'est pas accessible quand on écrit `onclick="cuboid.decrLength()"`.
 	Il y a plusieurs moyens de contourner ce problème.
 	D'abord, un module peut quand même accéder à la portée globale (et en particulier à l'objet [window](https://developer.mozilla.org/fr/docs/Web/API/Window)), mais c'est une solution peu recommandée ici. Une meilleure solution, serait d'ajouter les listeners sur les éléments du DOM dans notre module `document.getElementById(...).addEventListener('click',...)`.
-	On va utiliser une troisième solution : notre bibliothèque définit un attribut `data-onclick=monObjet.maMéthode` qui prend une fonction avec la même syntaxe que `data-textfun` et associe cette fonction au clic sur cet élément. Réparez le site en remplaçant l'utilisation de `onclick` par `data-onclick=...` (n'oubliez pas que le `cuboid` a été enregistré sous le nom `cuboidHTML` par la fonction `reactive` et c'est donc ce nom là qu'il faut utiliser). Vérifiez que tout fonctionne.
+	On va utiliser une troisième solution : notre bibliothèque définit un attribut `data-onclick=monObjet.maMéthode` qui prend une fonction avec la même syntaxe que `data-textfun` et associe cette fonction au clic sur cet élément. Réparez le site en remplaçant l'utilisation de `onclick` par `data-onclick=...` (n'oubliez pas que le `cuboid` a été enregistré sous le nom `cuboidHTML` par la fonction `reactive` et c'est ainsi ce nom-là qu'il faut utiliser). Vérifiez que tout fonctionne.
 
 *Remarque :* Sachez qu'il existe plusieurs syntaxes différentes pour utiliser `import`, mais nous n'entrerons pas dans ces détails ici. Il existe aussi une fonction `import `qui fait un import dynamique et qui peut être utilisée hors d'un module (ce qui permet notamment d'ajouter progressivement l'utilisation des modules à un ancien projet JavaScript).
 
@@ -227,7 +227,7 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
 
 2. Ajoutez ce qu'il faut à la fin de la fonction `play` pour que `game.nextPlayer` alterne de valeur entre "O" et "X" après chaque coup. Vérifiez que tout fonctionne.
 
-3. Ajoutez ce qu'il faut au début de la fonction `play` pour que s'il y a déjà une valeur autre que "" dans la case i la fonction return sans modifier le jeu. Ajoutez aussi une ligne qui incrémente le numéro de round de 1. Vérifiez que tout fonctionne.
+3. Ajoutez ce qu'il faut au début de la fonction `play` pour que s'il y ait déjà une valeur autre que "" dans la case i la fonction return sans modifier le jeu. Ajoutez aussi une ligne qui incrémente le numéro de round de 1. Vérifiez que tout fonctionne.
 
 4. On va désormais gérer la détection du gagnant. Écrivez la fonction setWinner() qui utilise isWinner(P) et qui donne à game winner la valeur
       - "O" si "O" a gagné,
@@ -249,7 +249,7 @@ On va donc afficher des boutons pour les rounds précédents qui permettent de r
 
 ![](ressources/wayBack.png)
 
-1.  On va commencer par ajouter les boutons. Pour cela, ajoutez le code suivant dans le HTML à la fin du aside.
+1.  On va commencer par ajouter les boutons. Pour cela, ajoutez le code suivant dans le HTML à la fin du `<aside>`.
 
 	```html
   	<p>Revenir en arrière au round:
@@ -519,7 +519,7 @@ let monObjet = new Proxy ({a:4, b:7}, handler);
 On renvoie vraiment le bon booléen. De plus, utiliser `receiver` et `Reflect.set` permet un meilleur comportement dans un certain nombre de cas particuliers (par exemple, si le setter de l'objet en argument avait déjà été modifié et utilise this. ).
 
 
-Vu que notre bibliothèque est imparfaite, enlevons ce bout si il résout un problème que nous ne rencontrerons pas 
+Vu que notre bibliothèque est imparfaite, enlevons ce bout s'il résout un problème que nous ne rencontrerons pas 
 -->
 
 4.  Il faut maintenant que `trigger` soit appelée automatiquement dès qu'une propriété d'un objet réactif change.
@@ -551,7 +551,7 @@ Il y a une seconde raison plus subtile.
 
 Quand une propriété de `cuboid` est modifiée, `cuboid.volume` est mis à jour, mais `cuboid.volume` est une propriété de `cuboid` donc  `cuboid.volume` est mis à jour, mais `cuboid.volume` est... Heureusement, le navigateur détecte cette récursion infinie.
 
-Nous allons donc devoir détecter les dépendances correctement. En effet, la mise à jour de `cuboid.volume` devrait uniquement déclencher la mise-à-jour des `effect` qui dépendent de `cuboid.volume`. Ici, ce genre d'utilisation semble superflu, mais, souvenez-vous, dans le morpion la propriété `game.winner` nous permettait de recalculer le gagnant uniquement quand le jeu change plutôt qu'à chaque fois qu'on l'utilise.
+Nous allons donc devoir détecter les dépendances correctement. En effet, la mise à jour de `cuboid.volume` devrait uniquement déclencher la mise-à-jour des `effect` qui dépendent de `cuboid.volume`. Ici, ce genre d'utilisation semble superflu, mais, souvenez-vous, dans le morpion la propriété `game.winner` nous permettait de recalculer le gagnant seulement quand le jeu change plutôt qu'à chaque fois qu'on l'utilise.
 
 1.    Commentez la ligne de `cuboid.js` qui pose un problème pour le moment (le volume ne s'affiche plus, mais le reste fonctionne à nouveau). Vous pouvez la décommenter à la fin de chaque question pour comprendre ce qu'il se passe, mais recommentez la ensuite.
 
@@ -605,7 +605,7 @@ Cette partie est particulièrement délicate et astucieuse, prenez donc bien le 
     
 	Prenez le temps de comprendre ce qu'il se passe en regardant le résultat dans la console.
 	Remarquez que pendant l'enregistrement d'un effet la fonction `applyAndRegister` lance l'effet, mais ne l'enregistre plus.
-	Dans le getter de l'objet réactif, si jamais un effet est en cours d'enregistrement, on enregistre que cet effet dépend de la propriété qui est en train d'être `get`. Donc maintenant, `registerEffect` est appelée pour chaque objet réactif et chaque propriété de cet objet qui est utilisé (plus précisément qui est `get`) par l'effet qui est en train d'être enregistré. Nous sommes donc capables de détecter précisément les dépendances, il va maintenant falloir les enregistrer.
+	Dans le getter de l'objet réactif, si jamais un effet est en cours d'enregistrement, on enregistre que cet effet dépend de la propriété qui est en train d'être `get`. Donc maintenant, `registerEffect` est appelée pour chaque objet réactif et chaque propriété de cet objet qui est utilisé (plus précisément qui est `get`) par l'effet qui est en train d'être enregistré. Nous sommes ainsi capables de détecter exactement les dépendances, il va désormais falloir les enregistrer.
 
  
 2.  On peut simplifier légèrement le code.
@@ -641,7 +641,7 @@ Le fonctionnement est similaire à `textfun`, mais avec deux subtilités. Premi�
 La seconde difficulté, c'est que si l'on veut pouvoir utiliser du `HTML` qui contient nos attributs spéciaux, il faut s'assurer qu'après chaque modification réactive du `HTML` les nouvelles dépendances potentielles sont détectées et que les anciennes dépendances qui correspondent à des variables qui n'existent plus sont supprimées.
 On ne peut pas simplement relancer `startReactiveDom()`, sinon les dépendances seront enregistrées en double (ce qui va ralentir le site, mais aussi créer des bugs par exemple avec les listeners enregistrés en plusieurs exemplaires). Une solution simple, mais très inefficace, serait de séparer les dépendances du DOM des autres dépendances et de les recalculer à chaque fois (c'est-à-dire vider les dépendances enregistrées et lancer `startReactiveDom()`).
 
-Une solution un peu plus efficace est de changer `startReactiveDom()` en `startReactiveDom(subDOM=document)` pour qu'elle prenne un argument optionnel. Cet argument nous dit dans quelle partie du DOM on doit détecter les dépendances (et donc utiliser `dubDOM.querySelectorAll`). Ensuite, si l'on modifie le `innerHTML` d'un l'élément `element` on peut appeler `startReactiveDom(element)`. Pour éviter de détecter en plusieurs exemplaires certaines dépendances, il faudrait aussi faire tous les `querySelectorAll` de `startReactiveDom()` avant de modifier le `HTML`.
+Une solution un peu plus efficace est de changer `startReactiveDom()` en `startReactiveDom(subDOM=document)` pour qu'elle prenne un argument optionnel. Cet argument nous dit dans quelle partie du DOM on doit détecter les dépendances (et donc utiliser `dubDOM.querySelectorAll`). Ensuite, si l'on modifie le `innerHTML` d'un élément `element` on peut appeler `startReactiveDom(element)`. Pour éviter de détecter en plusieurs exemplaires certaines dépendances, il faudrait aussi faire tous les `querySelectorAll` de `startReactiveDom()` avant de modifier le `HTML`.
 
 
 **Le morpion devrait maintenant fonctionner avec votre version de la bibliothèque.**
