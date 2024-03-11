@@ -309,7 +309,7 @@ Vous allez principalement modifier `reactive.js`, mais prenez le temps d'expéri
     ```
     pour pouvoir commencer à écrire votre version de la bibliothèque dans le fichier `reactive.js`. Quelle erreur constatez-vous en regardant la console du navigateur ?
 
-1.  L'erreur obtenue dans la console du navigateur nous indique que le fichier `cuboid.js` essaie d'importer des variables qui ne sont pas exportées par `reactive.js`. Hors, le concept des modules est justement que **seules les variables/fonctions/objets/classes exportées dans un fichier sont importables dans un autre fichier**. On va donc devoir exporter nos trois fonctions dans le fichier `reactive.js`.
+1.  L'erreur obtenue dans la console du navigateur nous indique que le fichier `cuboid.js` essaie d'importer des variables qui ne sont pas exportées par `reactive.js`. Or le concept des modules est justement que **seules les variables/fonctions/objets/classes exportées dans un fichier sont importables dans un autre fichier**. On va donc devoir exporter nos trois fonctions dans le fichier `reactive.js`.
     Pour cela, on peut simplement ajouter à la fin du fichier `reactive.js` la ligne
     
     ```js
@@ -419,7 +419,7 @@ function applyAndRegister(effect){
 }
 
 function trigger(){
-    // parcours registeredEffects pour appliquer tous les effets enregistrés.
+    // parcourt registeredEffects pour appliquer tous les effets enregistrés.
 }
 
 function reactive(passiveObject, name) {
@@ -649,7 +649,7 @@ Le fonctionnement est similaire à `textfun`, mais avec deux subtilités. Premi�
 La seconde difficulté, c'est que si l'on veut pouvoir utiliser du `HTML` qui contient nos attributs spéciaux, il faut s'assurer qu'après chaque modification réactive du `HTML` les nouvelles dépendances potentielles sont détectées et que les anciennes dépendances qui correspondent à des variables qui n'existent plus sont supprimées.
 On ne peut pas simplement relancer `startReactiveDom()`, sinon les dépendances seront enregistrées en double (ce qui va ralentir le site, mais aussi créer des bugs par exemple avec les listeners enregistrés en plusieurs exemplaires). Une solution simple, mais très inefficace, serait de séparer les dépendances du DOM des autres dépendances et de les recalculer à chaque fois (c'est-à-dire vider les dépendances enregistrées et lancer `startReactiveDom()`).
 
-Une solution un peu plus efficace est de changer `startReactiveDom()` en `startReactiveDom(subDOM=document)` pour qu'elle prenne un argument optionnel. Cet argument nous dit dans quelle partie du DOM on doit détecter les dépendances (et donc utiliser `dubDOM.querySelectorAll`). Ensuite, si l'on modifie le `innerHTML` d'un élément `element` on peut appeler `startReactiveDom(element)`. Pour éviter de détecter en plusieurs exemplaires certaines dépendances, il faudrait aussi faire tous les `querySelectorAll` de `startReactiveDom()` avant de modifier le `HTML`.
+Une solution un peu plus efficace est de changer `startReactiveDom()` en `startReactiveDom(subDOM=document)` pour qu'elle prenne un argument optionnel. Cet argument nous dit dans quelle partie du DOM on doit détecter les dépendances (et donc utiliser `subDOM.querySelectorAll`). Ensuite, si l'on modifie le `innerHTML` d'un élément `element` on peut appeler `startReactiveDom(element)`. Pour éviter de détecter en plusieurs exemplaires certaines dépendances, il faudrait aussi faire tous les `querySelectorAll` de `startReactiveDom()` avant de modifier le `HTML`.
 
 
 **Le morpion devrait maintenant fonctionner avec votre version de la bibliothèque.**
