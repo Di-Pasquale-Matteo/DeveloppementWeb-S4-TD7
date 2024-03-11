@@ -17,17 +17,17 @@ https://gitlabinfo.iutmontp.univ-montp2.fr/r4.01-developpementweb/etu/votre_logi
 Les TDs de JavaScript vous ont offert une bonne vue d'ensemble de JS (même s'il y a de très nombreuses subtilités que nous n'avons pas pu aborder). En pratique, les sites web modernes utilisent très fréquemment des frameworks basés sur JS plutôt que le JS "nature" sans framework (aussi appelé "Vanilla JS"). On peut citer parmi les plus populaires React (Facebook...), Angular (Google...) et Vue (GitLab...). Une des fonctionnalités proposées par une grande partie de ces frameworks est la "réactivité", c'est-à-dire, la possibilité de lier une variable à un élément du DOM pour que quand la première variable change, cela déclenche automatiquement une mise à jour du DOM. De manière plus générale, on peut aussi lier une variable à une autre variable... 
 _(changement d'une variable → évènement → action : modification DOM ou changement d'une autre variable)_
 
-Cela permet de séparer plus facilement la logique du site (ou de l'application) et la gestion de l'interface. Par exemple, dans une architecture MVC, la programmation réactive facilite les échanges entre vue et modèle. Vous avez déjà utilisé des mécanismes similaires en JavaFX (reposant sur les observables/observers), mais la stratégie d'implémentation sera différente ici.
+Cela permet de séparer plus facilement la logique du site (ou de l'application) et la gestion de l'interface. Par exemple, dans une architecture MVC, la programmation réactive facilite les échanges entre vue et modèle. Vous avez déjà utilisé des mécanismes similaires en JavaFX (reposant sur les observables/observateurs), mais la stratégie d'implémentation sera différente ici.
 
 Dans ce TD nous allons écrire notre propre petite bibliothèque réactive. Elle sera donc limitée, mais on va voir qu'en une cinquantaine de lignes de code, il est déjà possible de créer un outil relativement puissant. Cette bibliothèque permet deux choses :
 
-  1. Déclarer des objets "réactifs" et enregistrer des "effets" associées aux objets réactifs. Ce sont les effets qui devront être appliqué à chaque fois que les propriétés de l'objet réactif associé changent. 
-  2. Déclarer directement dans le HTML que le contenu de certaines balises correspond au contenu d'une variable ou au résultat d'une expression (et ça de manière réactive).
+  1. Déclarer des objets "réactifs" et enregistrer des "effets" associés aux objets réactifs. À chaque fois qu'une propriété d'un objet réactif change, les effets associés sont appliqués. 
+  2. Déclarer directement dans le HTML que le contenu de certaines balises correspond au contenu d'une variable ou au résultat d'une expression. Ce contenu sera *réactif*, c'est-à-dire qu'il sera mis-à-jour automatiquement à chaque changement de la variable réactive.
 
 Pour cela, notre bibliothèque fournira trois fonctions :
 
-  1. `reactive(monObjet, nomDeObjet)` prend en argument l'objet `monObjet` et une string `nomDeObjet`. Elle renvoie une version réactive de `monObjet` (qu'il faudra alors utiliser à la place de `monObjet`). Elle enregistre aussi la string `nomDeObjet` qu'on pourra utiliser pour faire référence à l'objet dans le HTML,
-  1. `applyAndRegister(maFonction)` applique `maFonction` et enregistre toutes les dépendances réactives de `maFonction` pour qu'elle soit réappliquée dès qu'une des dépendances est modifiée,
+  1. `reactive(monObjet, nomDeObjet)` prend en argument l'objet `monObjet` et une *string* `nomDeObjet`. Elle renvoie une version réactive de `monObjet` (qu'il faudra utiliser à la place de `monObjet`). Elle enregistre aussi `nomDeObjet`, que l'on pourra utiliser pour faire référence à l'objet dans le HTML,
+  1. `applyAndRegister(maFonction)` applique `maFonction` et enregistre toutes les dépendances réactives de `maFonction`. Ainsi, `maFonction` sera automatiquement réappliqué dès qu'une de ses dépendances est modifiée,
   1. `startReactiveDom()` permet de relier le contenu de certains éléments du DOM à des variables JS.
 
 Pour bien comprendre ce qu'on fait, vous allez commencer par utiliser la version de la bibliothèque que nous allons vous fournir avant d'écrire votre propre version de cette bibliothèque.
@@ -35,19 +35,20 @@ Nous vous fournissons une version minifiée de la bibliothèque. C'est-à-dire, 
 
 # Utiliser notre bibliothèque réactive
 ## EXERCICE 1 - Un premier exemple simple
+
 Nous allons commencer par une utilisation très simple de notre bibliothèque.
-Ouvrez la page `exempleSimple.html` qui se trouve dans le dossier `exemplesimple`.
+Ouvrez la page `exempleSimple/exempleSimple.html`.
 Cette page contient des boutons + et - qui modifient la longueur, la largeur et la hauteur d'un pavé droit (*cuboid* en anglais) et affiche le volume correspondant.
-Elle affiche aussi un petit rectangle jaune dont la hauteur et la largeur sont la hauteur et la largeur du cuboid (avec l'échelle 10px pour 1m).
+Elle affiche aussi un petit rectangle jaune dont la hauteur et la largeur sont la hauteur et la largeur du *cuboid* (avec l'échelle *10px* pour *1m*).
 Vous allez simplifier cette page en utilisant notre bibliothèque réactive.
 
 Prenez d'abord le temps de comprendre comment fonctionne cette page.
 Notez que contrairement à ce qu'on faisait en JS "basique", on s'autorise à utiliser l'attribut `onclick` dans le HTML, ce qui est cohérent avec le fait qu'on va ensuite s'autoriser à mettre des variables JS directement dans le HTML.
 
 ### Inclure la bibliothèque
-La première chose à faire est d'inclure la bibliothèque `reactiveMinified.js`. Cependant, `reactiveMinified.js` est un module et nous verrons comment utiliser correctement un module à la fin de l'exercice. Pour l'instant, on va simplement inclure `reactiveMinifiedNotModule.js` dans le header de notre fichier HTML avant les inclusions de l'autre fichier JS.
+La première chose à faire est d'inclure la bibliothèque `reactiveMinified.js`. Cependant, `reactiveMinified.js` est un module et nous verrons comment utiliser correctement un module à la fin de l'exercice. Pour l'instant, on va simplement inclure `reactiveMinifiedNotModule.js` dans le *header* de notre fichier HTML avant les inclusions de l'autre fichier JS.
 
-On va ensuite rendre notre cuboid réactif en utilisant la fonction `reactive(monObjet)`. Pour cela, il suffit de modifier la définition de cuboid qui ressemblait à
+On va ensuite rendre notre *cuboid* réactif en utilisant la fonction `reactive(monObjet)`. Pour cela, il suffit de modifier la définition de *cuboid* qui ressemblait à
 
   ```js
   let cuboid = {length:2,...};
@@ -68,23 +69,23 @@ Normalement, la page doit continuer de fonctionner comme avant et nous pouvons c
 Notre bibliothèque permet d'enrichir notre code HTML à l'aide de nouveaux attributs.
 Le premier de ces attributs est l'attribut `data-textvar="monObjetReactif.maVariable"`qui indique que le `textContent` de cet élément HTML doit être égal à la propriété `maVariable` de l'objet `monObjetReactif` et ça de manière réactive. Le nom auquel `monObjetReactif` fait référence ne correspond pas au nom de la variable dans le JS, mais au nom donné dans l'appel à `reactive(monObjet, nomDeObjet)`.
 
-Par exemple, on peut ajouter l'attribut `data-textvar="cuboidHTML.length"` à la balise `<span id="cuboidLength">` pour indiquer à notre bibliothèque que le contenu de ce span (le `textContent`) doit rester égal à `cuboid.length`.
-On peut alors supprimer la ligne des fonctions `incrLength` et `decrLength` qui met à jour ce span puisque c'est fait automatiquement.
+Par exemple, on peut ajouter l'attribut `data-textvar="cuboidHTML.length"` à la balise `<span id="cuboidLength">` pour indiquer à notre bibliothèque que le contenu de ce *span* (le `textContent`) doit rester égal à `cuboid.length`.
+On peut alors supprimer la ligne des fonctions `incrLength` et `decrLength` qui met à jour ce *span* puisque c'est fait automatiquement.
 
-1. Faites-le, et vérifiez que le site continue de fonctionner. On peut aussi supprimer l'id du span qui est devenu inutile. On peut finalement supprimer du HTML le contenu initial du span puisqu'il est aussi automatiquement initialisé avec la valeur initiale de `cuboidHTML.length`.
+1. Faites-le, et vérifiez que le site continue de fonctionner. On peut aussi supprimer l'id du *span* qui est devenu inutile. On peut finalement supprimer du HTML le contenu initial du *span* puisqu'il est aussi automatiquement initialisé avec la valeur initiale de `cuboidHTML.length`.
 
-1. Faites la même chose pour width et height.
+1. Faites la même chose pour *width* et *height*.
 
-Pour le volume, la situation semble plus délicate. On pourrait ajouter une propriété `volume` au cuboid qui se met à jour automatiquement lors de la modification de l'une des autres propriétés et associer le span du DOM à cette propriété.
+Pour le volume, la situation semble plus délicate. On pourrait ajouter une propriété `volume` au *cuboid* qui se met à jour automatiquement lors de la modification de l'une des autres propriétés et associer le *span* du DOM à cette propriété.
 Nous allons utiliser une autre solution. Au lieu d'utiliser l'attribut `data-textvar`, on va utiliser l'attribut `data-textfun` qui met le résultat d'une fonction dans le `textContent`. La syntaxe est `data-textfun="monObjetReactif.maMéthode()"` (on peut aussi mettre un argument entre les parenthèses).
-Par exemple, on peut écrire une méthode volume de cuboid qui renvoie le volume du cuboid et l'utiliser dans le HTML `data-textfun="cuboidHTML.volume()"`.
+Par exemple, on peut écrire une méthode volume de *cuboid* qui renvoie le volume du *cuboid* et l'utiliser dans le HTML `data-textfun="cuboidHTML.volume()"`.
 
-1. Faites-le, puis supprimez la fonction `setVolume()` et les appels à cette fonction. On peut aussi supprimer l'id `volume` du HTML ainsi que le contenu initial du span (24) qui sont devenus inutiles. Vérifiez que le site fonctionne toujours correctement.
+1. Faites-le, puis supprimez la fonction `setVolume()` et les appels à cette fonction. On peut aussi supprimer l'id `volume` du HTML ainsi que le contenu initial du *span* (24) qui sont devenus inutiles. Vérifiez que le site fonctionne toujours correctement.
 
-*Note :* Le travail de notre bibliothèque est de détecter automatiquement que le résultat de cette fonction dépend des trois propriétés de l'objet réactif cuboid et qu'il faut donc mettre à jour le contenu en rappelant la fonction dès que l'une des propriétés du cuboid change.
+*Note :* Le travail de notre bibliothèque est de détecter automatiquement que le résultat de cette fonction dépend des trois propriétés de l'objet réactif *cuboid* et qu'il faut donc mettre à jour le contenu en rappelant la fonction dès que l'une des propriétés du *cuboid* change.
 
 ### Modifier le style dynamiquement
-Le style de notre rectangle jaune dépend aussi des propriétés `width` et `height` du cuboid.
+Le style de notre rectangle jaune dépend aussi des propriétés `width` et `height` du *cuboid*.
 Plutôt que de modifier le style à la main dès qu'on change `width` ou `height`, on va utiliser un autre attribut HTML de notre bibliothèque.
 L'attribut `data-stylefun` permet d'associer de manière réactive un style à une fonction.
 La valeur qu'on doit donner à cette variable est une fonction qui retourne un objet dont les propriétés sont les propriétés CSS qu'on veut changer. 
@@ -96,11 +97,13 @@ Mettre les choses à faire dans des listes (à défaut de <div class="exercise">
 
 1. Afficher dans votre console le style du rectangle jaune pour vous remémorer le contenu de la propriété style.
 
-1. Commencez par retirer du JS les deux lignes qui changent le style. Ensuite, ajoutez à notre objet cuboid la méthode suivante `monStyle: function() {return {width:'100px',height:'340px'};}` et ajoutez l'attribut `data-stylefun="cuboidHTML.monStyle()"` à la balise du rectangle jaune. Si tout fonctionne bien, le rectangle jaune a maintenant les dimensions indiquées dans la variable `monStyle`, mais il ne change plus quand on modifie `width` et `height`. Attention, à ne pas supprimer l'id du rectangle cette fois puisque elle est aussi utilisée par le CSS.
+1. Commencez par retirer du JS les deux lignes qui changent le style. Ensuite, ajoutez à notre objet *cuboid* la méthode suivante `monStyle: function() {return {width:'100px',height:'340px'};}` et ajoutez l'attribut `data-stylefun="cuboidHTML.monStyle()"` à la balise du rectangle jaune. Si tout fonctionne bien, le rectangle jaune a maintenant les dimensions indiquées dans la variable `monStyle`, mais il ne change plus quand on modifie `width` et `height`. 
 
-2. Remplacez la méthode monStyle par une fonction `dimensionDuRectangle` qui renvoie un style qui dépend des propriétés `width` et `height` du cuboid et utilisez le style dans la balise du rectangle jaune. Le site devrait fonctionner normalement à nouveau.
+   **Attention** : ne pas supprimer l'id du rectangle cette fois puisqu'elle est aussi utilisée par le CSS.
 
-3. Cette fois, on ne peut pas supprimer l'id du rectangle jaune, car elle est utilisée dans le CSS. Par contre, on peut simplifier le CSS en supprimant les deux lignes qui donnent une dimension initiale au rectangle jaune. On peut aussi supprimer du JS la définition de la variable `yellowRectangle`.
+2. Remplacez la méthode `monStyle` par une fonction `dimensionDuRectangle` qui renvoie un style qui dépend des propriétés `width` et `height` du *cuboid* et utilisez le style dans la balise du rectangle jaune. Le site devrait fonctionner normalement à nouveau.
+
+3. On peut simplifier le CSS en supprimant les deux lignes qui donnent une dimension initiale au rectangle jaune. On peut aussi supprimer du JS la définition de la variable `yellowRectangle`.
 
 ### Utiliser le module
 
@@ -119,9 +122,9 @@ Ce qui explique les statistiques.
 
 Maintenant, d'autres bundler comme Vite renvoient vers des modules JS
 -->
-L'utilisation des modules sur le web reste pour l'instant assez limitée (d'après [Google](https://v8.dev/features/modules#adoption) seulement 8% des pages utilisent `<script type="module">`), mais ils gagnent tout de même en popularité (et ils sont aussi utilisés pour les usages JS hors du navigateur).
+L'utilisation des modules sur le web reste pour l'instant assez limitée (d'après [Google](https://v8.dev/features/modules#adoption) seulement 11% des pages utilisent `<script type="module">`), mais ils gagnent tout de même en popularité (et ils sont aussi utilisés pour les usages JS hors du navigateur).
 
-Attention, les navigateurs ont une forte tendance à garder les modules en cache. Ça implique un chargement plus efficace des pages, mais ça implique aussi qu'un simple `F5` pourrait ne pas rafraichir le JS, il faudra privilégier `ctrl+F5` qui met la page à jour en ignorant le cache.
+Attention, les navigateurs ont une forte tendance à garder les modules en cache. Ça implique un chargement plus efficace des pages, mais ça implique aussi qu'un simple `F5` pourrait ne pas rafraichir le JS, il faudra privilégier `Ctrl+F5` qui met la page à jour en ignorant le cache.
 
 Pour inclure un module dans le HTML, on va utiliser le type `module` au lieu du type `text/javascript`.
 Le fichier HTML ainsi inclus pourra utiliser le mot-clef `import` pour importer le contenu d'un autre fichier. Il y a de nombreuses autres différences, les principales sont :
@@ -143,11 +146,12 @@ Les deux principaux mots clefs liés aux modules sont `import` et `export` qui p
 	Testez votre site et essayez de comprendre d'où vient l'erreur rencontrée (regardez dans la console des outils de développement). 
     
 2.  Puisque `cuboid.js` est maintenant importé en tant que module, la variable cuboid n'existe que dans la portée du module et donc elle n'est pas accessible quand on écrit `onclick="cuboid.decrLength()"`.
-	Il y a plusieurs moyens de contourner ce problème.
-	D'abord, un module peut quand même accéder à la portée globale (et en particulier à l'objet [window](https://developer.mozilla.org/fr/docs/Web/API/Window)), mais c'est une solution peu recommandée ici. Une meilleure solution, serait d'ajouter les listeners sur les éléments du DOM dans notre module `document.getElementById(...).addEventListener('click',...)`.
-	On va utiliser une troisième solution : notre bibliothèque définit un attribut `data-onclick=monObjet.maMéthode` qui prend une fonction avec la même syntaxe que `data-textfun` et associe cette fonction au clic sur cet élément. Réparez le site en remplaçant l'utilisation de `onclick` par `data-onclick=...` (n'oubliez pas que le `cuboid` a été enregistré sous le nom `cuboidHTML` par la fonction `reactive` et c'est ainsi ce nom-là qu'il faut utiliser). Vérifiez que tout fonctionne.
+	Il y a plusieurs moyens de contourner ce problème :
+	1. D'abord, un module peut quand même accéder à la portée globale (et en particulier à l'objet [window](https://developer.mozilla.org/fr/docs/Web/API/Window)), mais c'est une solution peu recommandée ici. 
+	2. Une meilleure solution, serait d'ajouter les listeners sur les éléments du DOM dans notre module `document.getElementById(...).addEventListener('click',...)`.
+	3. On va utiliser une troisième solution : notre bibliothèque définit un attribut `data-onclick=monObjet.maMéthode` qui prend une fonction avec la même syntaxe que `data-textfun` et associe cette fonction au clic sur cet élément. Réparez le site en remplaçant l'utilisation de `onclick` par `data-onclick=...` (n'oubliez pas que le `cuboid` a été enregistré sous le nom `cuboidHTML` par la fonction `reactive` et c'est ainsi ce nom-là qu'il faut utiliser). Vérifiez que tout fonctionne.
 
-*Remarque :* Sachez qu'il existe plusieurs syntaxes différentes pour utiliser `import`, mais nous n'entrerons pas dans ces détails ici. Il existe aussi une fonction `import `qui fait un import dynamique et qui peut être utilisée hors d'un module (ce qui permet notamment d'ajouter progressivement l'utilisation des modules à un ancien projet JavaScript).
+*Remarque :* Sachez qu'il existe [plusieurs syntaxes différentes](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/import) pour utiliser `import`, mais nous n'entrerons pas dans ces détails ici. Il existe aussi [une fonction `import()`](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/import) qui fait un import dynamique et qui peut être utilisée hors d'un module (ce qui permet notamment d'ajouter progressivement l'utilisation des modules à un ancien projet JavaScript).
 
 Voilà, nous avons réécrit notre petit exemple avec notre bibliothèque réactive. À la place d'utiliser un objet défini à la volée, on aurait pu définir une classe. Cependant, nous allons voir, dès le prochain exercice, que l'objet qu'on rend réactif doit respecter certaines contraintes. En particulier, toutes ses propriétés doivent être **immuables** (si ce mot est mystérieux pour l'instant, pas d'inquiétude, nous reviendrons dessus).
 
@@ -173,9 +177,9 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
   	* `winner` : l'identité du gagnant (`undefined` s'il n'y a pas encore de gagnant).
   	* `roundNumber`: le numéro du round actuel.
     
-	La méthode `isWinner(P)` vérifie si le joueur P (P="O" ou P="X") a gagné la partie.
+	La méthode `isWinner(P)` vérifie si le joueur P (P valant "O" ou "X") a gagné la partie.
  
-1.  La méthode `play(i)` doit faire jouer le prochain joueur en case i, s'il est autorisé à le faire.
+1.  La méthode `play(i)` doit faire jouer le prochain joueur en case `i`, s'il est autorisé à le faire.
 	Commençons par écrire une version qui ne fait pas de vérification et qui met uniquement le plateau à jour.
 	On voudrait simplement écrire
  	 
@@ -190,19 +194,19 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
     
 1.  En fait, pour fonctionner correctement, notre bibliothèque a besoin que le contenu des propriétés des objets réactifs soit "immuable". C'est-à-dire que je peux écrire quelque chose de la forme
     
-	```js
-  	monObjetReactif.maPropriété = nouvelleValeur;
-	```
-	mais pas
+    ```js
+    monObjetReactif.maPropriété = nouvelleValeur;
+    ```
+    mais pas
     
-	```js
-  	monObjetReactif.maPropriété.maSousPropriété = nouvelleValeur;
-	```
-	ni
+    ```js
+    monObjetReactif.maPropriété.maSousPropriété = nouvelleValeur;
+    ```
+    ni
     
-	```js
-  	monObjetReactif.maPropriété.methodeQuiChangeMaPropriété();
-	```
+    ```js
+    monObjetReactif.maPropriété.methodeQuiChangeMaPropriété();
+    ```
     
 	La raison est que notre bibliothèque ne détecte que `monObjetReactif` est modifié que si on appelle un setter pour modifier l'une de ses propriétés. 
 	Or, la deuxième expression utilise le getter de `monObjetReactif` sur `maPropriété`, puis le setter de `maPropriété` sur `maSousPropriété`.
@@ -213,11 +217,11 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
     
 
     ```js
-        game.play = function (i){
-      	    let newBoard = [...this.board];
-      	    newBoard[i] = this.nextPlayer;
-      	    this.board = newBoard;
-        }
+    game.play = function (i){
+        let newBoard = [...this.board];
+        newBoard[i] = this.nextPlayer;
+        this.board = newBoard;
+    }
     ```
 	Normalement, vous pouvez maintenant mettre des "O" partout dans le plateau.
 
@@ -227,19 +231,19 @@ Dans un premier temps, nous n'aurons pas besoin de modifier le HTML, mais seulem
 
 2. Ajoutez ce qu'il faut à la fin de la fonction `play` pour que `game.nextPlayer` alterne de valeur entre "O" et "X" après chaque coup. Vérifiez que tout fonctionne.
 
-3. Ajoutez ce qu'il faut au début de la fonction `play` pour que s'il y ait déjà une valeur autre que "" dans la case i la fonction return sans modifier le jeu. Ajoutez aussi une ligne qui incrémente le numéro de round de 1. Vérifiez que tout fonctionne.
+3. Ajoutez ce qu'il faut au début de la fonction `play` pour que s'il y ait déjà une valeur autre que "" dans la case `i`, la fonction `return` sans modifier le jeu. Ajoutez aussi une ligne qui incrémente le numéro de round de 1. Vérifiez que tout fonctionne.
 
-4. On va désormais gérer la détection du gagnant. Écrivez la fonction setWinner() qui utilise isWinner(P) et qui donne à game winner la valeur
+4. On va désormais gérer la détection du gagnant. Écrivez la fonction `setWinner()` qui utilise `isWinner(P)` et qui donne à `game.winner` la valeur
       - "O" si "O" a gagné,
       - "X" si "X" a gagné,
       -  `undefined` sinon.
   
-    Appelez cette fonction à la fin de play et modifier le test du début de play pour interdire de jouer quand un des joueurs a gagné. Vérifiez que tout fonctionne.
+    Appelez cette fonction à la fin de `play()` et modifier le test du début de `play()` pour interdire de jouer quand un des joueurs a gagné. Vérifiez que tout fonctionne.
 
 5.  Plutôt que de devoir appeler `setWinner()` quand on modifie le plateau, on aimerait bien que cela soit automatique (c'est ce qu'on appelle une *propriété calculée*). Pour cela, on va utiliser la dernière fonction de notre bibliothèque (que nous n'avons pas encore utilisée explicitement). La fonction `applyAndRegister(maFonction)` permet d'appliquer `maFonction` et de s'assurer qu'elle sera réappliquée dès qu'une des propriétés d'un objet réactif utilisée par cette fonction est modifiée. On peut donc supprimer l'appel à `setWinner()` dans `play(i)` et ajouter la ligne `applyAndRegister(() =>{game.setWinner()});` juste avant l'appel à `startReactiveDom()`. Vérifiez que tout fonctionne.
 
 	*Remarque :* En faisant `applyAndRegister(game.setWinner)`, on pourrait avoir un problème si vous utilisez `this` dans `setWinner` (en JavaScript `this` dépend de la manière dont la fonction est appelée). Une autre solution serait de ne pas utiliser `this` dans nos méthodes, mais d'utiliser `game` directement. Une troisième manière de régler le problème serait d'écrire `applyAndRegister(game.setWinner.bind(game))` (`bind(game)` permet de forcer la valeur de `this` à être `game` pendant les prochaines exécutions de la fonction ciblée).
-6.  On peut maintenant écrire la fonction `restart`. Il suffit de redonner à chacune des propriétés de game la valeur qu'elles doivent avoir en début de partie (sauf `winner`, puisqu'elle est calculée automatiquement à partir des autres valeurs). L'utilisation de la fonction [Object.assign](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) rend cette tâche encore plus simple et élégante. Vérifiez que tout fonctionne.
+6.  On peut maintenant écrire la fonction `restart`. Il suffit de redonner à chacune des propriétés de `game` la valeur qu'elles doivent avoir en début de partie (sauf `winner`, puisqu'elle est calculée automatiquement à partir des autres valeurs). L'utilisation de la fonction [Object.assign](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) rend cette tâche encore plus simple et élégante. Vérifiez que tout fonctionne.
 
 Ça y est, notre morpion fonctionne.
 
@@ -251,32 +255,35 @@ On va donc afficher des boutons pour les rounds précédents qui permettent de r
 
 1.  On va commencer par ajouter les boutons. Pour cela, ajoutez le code suivant dans le HTML à la fin du `<aside>`.
 
-	```html
-  	<p>Revenir en arrière au round:
+    ```html
+    <p>Revenir en arrière au round:
         <span data-htmlfun="game.backRoundButtons()"></span>
-  	</p>
-	```
-	Remarquez que cette fois, nous utilisons `data-htmlfun` au lieu de `data-textfun`, la différence est que le résultat de l'expression va être mis dans le `innerHTML` au lieu du `textContent` ce qui nous permet de mettre du HTML qui sera interprété. Ajoutez les deux fonctions suivantes et prenez le temps de comprendre ce qu'elles font.
+    </p>
+    ```
+    Remarquez que cette fois, nous utilisons `data-htmlfun` au lieu de `data-textfun`, la différence est que le résultat de l'expression va être mis dans le `innerHTML` au lieu du `textContent` ce qui nous permet de mettre du HTML qui sera interprété. Ajoutez les deux fonctions suivantes et prenez le temps de comprendre ce qu'elles font.
     
-	```js
-  	game.round = function(i){
+    ```js
+    game.round = function(i){
     	console.log(`Bouton round${i} utilisé.`);
-  	}
-  	game.backRoundButtons = function (){
+    }
+    game.backRoundButtons = function (){
       	let i = 4;
       	return `<button data-onclick="game.round(${i})">${i+1}</button>`;
-  	}
-	```
-  Notez qu'on peut utiliser nos attributs réactifs à l'intérieur du HTML généré. Ici, on utilise `data-onclick`, mais on pourrait ajouter une balise qui contient aussi un `data-textfun` ou même récursivement `data-htmlfun` (cependant, cette fonctionnalité est assez limitée dans cette mini-bibliothèque et risque pourrait être source de bug).
+    }
+    ```
+  Notez qu'on peut utiliser nos attributs réactifs à l'intérieur du HTML généré. Ici, on utilise `data-onclick`, mais on pourrait ajouter une balise qui contient aussi un `data-textfun` ou même récursivement `data-htmlfun` (cependant, cette fonctionnalité est assez limitée dans cette minibibliothèque et pourrait être source de bug).
     
 1.  Modifiez la fonction `backRoundButtons()` pour qu'elle affiche un bouton pour chaque round antérieur au round actuel (comme dans l'image).
 
-1. On va maintenant devoir mettre en place le retour en arrière. Pour cela, on va simplement sauvegarder en mémoire l'état du jeu après chaque round et restaurer l'état en question lors du clic sur un de ces boutons.
-Puisque les propriétés de `game` sont immuables, on sait qu'on peut les stocker directement par simple copie et il suffira de les recopier dans l'autre sens pour revenir en arrière. Ajoutez en haut du fichier JS le tableau
-`let previousState = [{},{},{},{},{},{},{},{},{}];` dont la n-ème case stocke l'état du plateau après le n-ème round.
-Dans la fonction play, ajouter ce qu'il faut pour que les propriétés de game soient copiées dans l'objet `previousState[this.roundNumber-1]` avant de modifier roundNumber. Plutôt que de copier les propriétés une par une à la main, on pourrait utiliser [Object.assign](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) à nouveau.
+2. On va maintenant devoir mettre en place le retour en arrière. Pour cela, on va simplement sauvegarder en mémoire l'état du jeu après chaque round et restaurer l'état en question lors du clic sur un de ces boutons.
+Puisque les propriétés de `game` sont immuables, on sait qu'on peut les stocker directement par simple copie et il suffira de les recopier dans l'autre sens pour revenir en arrière. 
 
-1. Il faut maintenant écrire la fonction round pour qu'elle remette game dans le bon état. On peut à nouveau utiliser `Object.assign`. Vérifiez que tout fonctionne.
+   Ajoutez en haut du fichier JS le tableau
+   `let previousState = [{},{},{},{},{},{},{},{},{}];` dont la n-ème case stocke l'état du plateau après le n-ème round.
+
+   Dans la fonction `play()`, ajouter ce qu'il faut pour que les propriétés de `game` soient copiées dans l'objet `previousState[this.roundNumber-1]` avant de modifier `roundNumber`. Plutôt que de copier les propriétés une par une à la main, on pourrait utiliser [Object.assign](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) à nouveau.
+
+1. Il faut maintenant écrire la fonction `round()` pour qu'elle remette `game` dans le bon état. On peut à nouveau utiliser `Object.assign`. Vérifiez que tout fonctionne.
    <!-- Attention, round reçoit un string i, ce qui pose soucis si on fait roundNumber: i+1 -->
 
 2. Appréciez l'instant.
@@ -286,7 +293,7 @@ On pourrait facilement améliorer notre morpion en enrichissant un peu notre CSS
 
 # Écrire notre bibliothèque réactive
 
-Nous allons maintenant travailler dans le dossier reactiveLib qui contient une correction du premier exercice sur le cuboid.
+Nous allons maintenant travailler dans le dossier reactiveLib qui contient une correction du premier exercice sur le *cuboid*.
 Le fichier `cuboid.js` contient la correction du premier exercice et notre but va être de compléter la bibliothèque qui est contenue dans le fichier `reactive.js`. 
 Vous allez principalement modifier `reactive.js`, mais prenez le temps d'expérimenter dans la console pour bien comprendre ce que vous faites.
 
