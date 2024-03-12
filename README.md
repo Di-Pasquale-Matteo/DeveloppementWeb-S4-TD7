@@ -6,7 +6,7 @@ lang: fr
 
 ### IUT Montpellier-Sète – Département Informatique
 
-## TD4
+## TD7
 #### _Thème : Le réactif en JavaScript_
 
 Commencez par `git clone` le *fork* du TD7 que nous avons fait pour vous. Ce
@@ -538,7 +538,7 @@ Vu que notre bibliothèque est imparfaite, enlevons ce bout s'il résout un prob
 	Attention : 
 	1. dans le setter, il faut faire l'appel à `trigger` **après** la mise à jour de la valeur (sinon, on va mettre à jour la page avant de changer la valeur). 
 	2. bien faire un `return` de `reactiveObject`.
-    3. nous avons commenté pour vous dans `cuboid.js` l'appel à `applyAndRegister()` afin d'éviter un appel récursif ;) (l'application de l'effet change la propriété volume de l'objet réactif, qui applique donc l'effet, qui change le volume, ...)
+
 Ça y est, notre site fonctionne ! Prenez le temps de vérifier que vous comprenez ce que vous avez fait et profitez du moment... mais pas trop longtemps, car nous allons voir qu'il y a encore un gros problème.
 
 
@@ -548,14 +548,19 @@ Avec la version actuelle de notre bibliothèque, dès qu'une propriété d'un ob
 La raison la plus évidente est l'optimisation de performance (imaginez un site avec de nombreux objets réactifs et de nombreux effets enregistrés).
 Il y a une seconde raison plus subtile. 
 
-1. Pour s'en rendre compte, décommentez la ligne
-
-	```js
-	applyAndRegister(()=>{cuboid.volume = cuboid.length * cuboid.width * cuboid.height});
-	```
-
-	Supprimez la fonction `cuboid.getVolume` et adaptez le HTML en conséquence (entre autre avec `data-textvar` au lieu de `data-textfun`).
-	Que se passe-t-il quand on ouvre le site ? Pourquoi ?
+1. Pour s'en rendre compte, nous allons changer la manière de calculer le volume. Nous allons supprimer la fonction `cuboid.getVolume()` et lire plutôt l'attribut `cuboid.volume`. Pour faire ceci, remplacez dans le HTML 
+   ```html
+   <h1>Volume: <span data-textfun="cuboidHTML.getVolume()"></span>m³</h1>
+   ```
+   par 
+   ```html
+   <h1>Volume: <span data-textvar="cuboidHTML.volume"></span>m³</h1>
+   ```
+   et décommentez la ligne suivante dans `cuboid.js`
+   ```js
+   applyAndRegister(()=>{cuboid.volume = cuboid.length * cuboid.width * cuboid.height});
+   ```   
+   Que se passe-t-il quand on ouvre le site ? Pourquoi ?
 
 Quand une propriété de `cuboid` est modifiée, `cuboid.volume` est mis à jour, mais `cuboid.volume` est une propriété de `cuboid` donc `cuboid.volume` est mis à jour, mais `cuboid.volume` est... Heureusement, le navigateur détecte cette récursion infinie.
 
@@ -563,21 +568,21 @@ Nous allons donc devoir détecter les dépendances correctement. En effet, la mi
 
 1.    Commentez la ligne de `cuboid.js` qui pose un problème pour le moment (le volume ne s'affiche plus, mais le reste fonctionne à nouveau). Vous pouvez la décommenter à la fin de chaque question pour comprendre ce qu'il se passe, mais recommentez la ensuite.
 
-1.  Créez la fonction suivante :
+2.  Créez la fonction suivante :
 
-	```js
-  	function registerEffect(effect, target, key){
+    ```js
+    function registerEffect(effect, target, key){
         console.log("on enregistre un effet sur la clef " + key);
         registeredEffects.add(effect);
-  	}
-	```
-	et remplacer la ligne correspondante de la fonction `applyAndRegister` par un appel à `registerEffect(effect, null, null)`.
+    }
+    ```
+    Remplacez temporairement la ligne correspondante de la fonction `applyAndRegister` par un appel à `registerEffect(effect, null, null)`.
     
 Notre objectif va maintenant être de :
 
-  -  Faire un appel à `registerEffect(effect, target, key)` pour chaque `target` et chaque `key` tel que `target[key]` est utilisée dans effect.
+  -  Faire un appel à `registerEffect(effect, target, key)` pour chaque `target` et chaque `key` tel que `target[key]` est utilisée dans `effect`.
   -  Modifier `registerEffect` pour qu'elle enregistre ces informations.
-  -  Modifier `trigger` pour qu'elle n'appelle que les effect qui dépendent du `target[key]` qui vient d'être modifié.
+  -  Modifier `trigger` pour qu'elle n'appelle que les effets qui dépendent du `target[key]` qui vient d'être modifié.
  
 Cette partie est particulièrement délicate et astucieuse, prenez donc bien le temps de bien faire les consignes une par une au fur-et-à-mesure.
 
@@ -585,14 +590,14 @@ Cette partie est particulièrement délicate et astucieuse, prenez donc bien le 
 	Cette variable va contenir l'effet qu'on est en train d'enregistrer ou `null` si l'on n'est pas en train d'enregistrer un effet.
 	On va donc modifier `applyAndRegister` pour gérer correctement cette variable :
  	 
-	```js
-  	function applyAndRegister(effect){
+    ```js
+    function applyAndRegister(effect){
         registeringEffect = effect;
         effect();
         registeringEffect = null;
-  	}
-	```
-	On va maintenant modifier la fonction `reactive` en ajoutant une fonction get au *handler* qui devient :
+    }
+    ```
+1.  On va maintenant modifier la fonction `reactive` en ajoutant une fonction get au *handler* qui devient :
  	 
     ```js
     const handler ={
@@ -612,27 +617,30 @@ Cette partie est particulièrement délicate et astucieuse, prenez donc bien le 
 	Profitez-en pour constater le fonctionnement du getter de proxy. Ouvrez votre page et vérifiez que tout fonctionne.
     
 	Prenez le temps de comprendre ce qu'il se passe en regardant le résultat dans la console.
-	Remarquez que pendant l'enregistrement d'un effet la fonction `applyAndRegister` lance l'effet, mais ne l'enregistre plus.
+	Remarquez que la fonction `applyAndRegister` lance l'effet, mais ne l'enregistre plus directement.
+	<!-- Remarquez que pendant l'enregistrement d'un effet la fonction `applyAndRegister` lance l'effet, mais ne l'enregistre plus. -->
 	Dans le getter de l'objet réactif, si jamais un effet est en cours d'enregistrement, on enregistre que cet effet dépend de la propriété qui est en train d'être `get`. Donc maintenant, `registerEffect` est appelée pour chaque objet réactif et chaque propriété de cet objet qui est utilisé (plus précisément qui est `get`) par l'effet qui est en train d'être enregistré. Nous sommes ainsi capables de détecter exactement les dépendances, il va désormais falloir les enregistrer.
 
  
 2.  On peut simplifier légèrement le code.
 	La fonction `registerEffect` a aussi accès à la variable `registeringEffect`. On peut donc retirer son argument effect et utiliser directement `registeringEffect`. Vérifiez que tout fonctionne comme avant.
 
-Il faut décider comment on va stocker les dépendances. On a besoin de garder pour **chaque** propriété de **chaque** objet reactif un **set** des effets dépendant de cette propriété. On va donc utiliser une **map** de **map** de **set**.
+Il faut décider comment on va stocker les dépendances. On a besoin de garder pour **chaque** propriété de **chaque** objet réactif un `Set` des effets dépendant de cette propriété. On va donc utiliser une `Map` de `Map` de `Set`.
 
-1.  Commencez par définir en haut du fichier `let objetDependencies = new Map();`. Cette map stocke pour chaque objet réactif la map de ses dépendances. On va initialiser la map de chaque objet réactif lors de sa création par la fonction `reactive`:
+1.  Commencez par définir en haut du fichier `let objetDependencies = new Map();`. Cette `Map` stocke pour chaque objet réactif la `Map` de ses dépendances. On va initialiser la `Map` de chaque objet réactif lors de sa création par la fonction `reactive`:
 
-	```js
-  	function reactive(passiveObject, name){
+    ```js
+    function reactive(passiveObject, name){
       	objetDependencies.set(passiveObject, new Map());
       	...
-  	}
-	```
+    }
+    ```
 	Modifiez `registerEffect` pour qu'elle ajoute `registeringEffect` au set `objetDependencies.get(target).get(key)`.
 	Attention, il faut vérifier si `objetDependencies.get(target).get(key)` est bien définie. Pour ça on peut utiliser `objetDependencies.get(target).has(key)` qui renvoie `true` si la clef existe. Sinon, il faut l'initialiser avec l'instruction `objetDependencies.get(target).set(key, new Set());`.
 
-1.  Modifiez ensuite `trigger`, pour qu'elle prenne deux arguments `trigger(target, key)` et qu'elle applique tous les effets enregistrés dans le set `objetDependencies.get(target).get(key)`. Attention, vérifiez que le set est définie, sinon on peut se contenter de `return;` (on peut réutiliser la méthode `objetDependencies.get(target).has(key)`). Il faut ensuite modifier l'appel à `trigger` dans `reactive` pour lui fournir target et key. On peut finalement retirer la variable `registeredEffects` qui ne sert plus à rien. Vérifiez que tout fonctionne.
+2.  Modifiez ensuite `trigger` pour qu'elle prenne deux arguments `trigger(target, key)` et qu'elle applique tous les effets enregistrés dans le set `objetDependencies.get(target).get(key)`. Attention, vérifiez que le `Set` est défini, sinon on peut se contenter de `return;` (on peut réutiliser la méthode `objetDependencies.get(target).has(key)`). 
+
+    Il faut ensuite modifier l'appel à `trigger` dans `reactive` pour lui fournir `target` et `key`. On peut finalement retirer la variable `registeredEffects` qui ne sert plus à rien. Vérifiez que tout fonctionne.
 	Décommentez la ligne qui causait une récursion infinie dans le fichier `cuboid.js` et vérifiez que tout fonctionne.
 
 
@@ -647,9 +655,9 @@ Ensuite, en vous inspirant de `data-textfun`, vous pourrez utiliser `Object.assi
 Le fonctionnement est similaire à `textfun`, mais avec deux subtilités. Premièrement, il faut utiliser `innerHTML` à la place de `textContent`.
 
 La seconde difficulté, c'est que si l'on veut pouvoir utiliser du `HTML` qui contient nos attributs spéciaux, il faut s'assurer qu'après chaque modification réactive du `HTML` les nouvelles dépendances potentielles sont détectées et que les anciennes dépendances qui correspondent à des variables qui n'existent plus sont supprimées.
-On ne peut pas simplement relancer `startReactiveDom()`, sinon les dépendances seront enregistrées en double (ce qui va ralentir le site, mais aussi créer des bugs par exemple avec les listeners enregistrés en plusieurs exemplaires). Une solution simple, mais très inefficace, serait de séparer les dépendances du DOM des autres dépendances et de les recalculer à chaque fois (c'est-à-dire vider les dépendances enregistrées et lancer `startReactiveDom()`).
+On ne peut pas simplement relancer `startReactiveDom()`, sinon les dépendances seront enregistrées en double (ce qui va ralentir le site, mais aussi créer des bugs par exemple avec les *listeners* enregistrés en plusieurs exemplaires). Une solution simple, mais très inefficace, serait de séparer les dépendances du DOM des autres dépendances et de les recalculer à chaque fois (c'est-à-dire vider les dépendances enregistrées et lancer `startReactiveDom()`).
 
-Une solution un peu plus efficace est de changer `startReactiveDom()` en `startReactiveDom(subDOM=document)` pour qu'elle prenne un argument optionnel. Cet argument nous dit dans quelle partie du DOM on doit détecter les dépendances (et donc utiliser `dubDOM.querySelectorAll`). Ensuite, si l'on modifie le `innerHTML` d'un élément `element` on peut appeler `startReactiveDom(element)`. Pour éviter de détecter en plusieurs exemplaires certaines dépendances, il faudrait aussi faire tous les `querySelectorAll` de `startReactiveDom()` avant de modifier le `HTML`.
+Une solution un peu plus efficace est de changer `startReactiveDom()` en `startReactiveDom(subDOM=document)` pour qu'elle prenne un argument optionnel. Cet argument nous dit dans quelle partie du DOM on doit détecter les dépendances (et donc utiliser `subDOM.querySelectorAll`). Ensuite, si l'on modifie le `innerHTML` d'un élément `element` on peut appeler `startReactiveDom(element)`. Pour éviter de détecter en plusieurs exemplaires certaines dépendances, il faudrait aussi faire tous les `querySelectorAll` de `startReactiveDom()` avant de modifier le `HTML`.
 
 
 **Le morpion devrait maintenant fonctionner avec votre version de la bibliothèque.**
@@ -675,7 +683,7 @@ Elle est très simple, mais permet déjà un certain nombre de possibilités.
 Attention, notre bibliothèque est peu sécurisée.
 Cependant, utiliser et écrire cette librairie vous donne une petite idée de ce qu'il y a derrière le réactif et vous permettra d'en faire une meilleure utilisation le jour où vous utiliserez un vrai framework JS réactif.
 
-De nombreuses stratégies différentes sont utilisées pour implémenter le réactif en JS. Notre stratégie basée sur l'utilisation de Proxy est inspirée de la stratégie de [Vue](https://vuejs.org/) (comme expliquée [ici](https://vuejs.org/guide/extras/reactivity-in-depth.html#how-reactivity-works-in-vue)), mais est évidemment très simplifiée en comparaison.
+De nombreuses stratégies différentes sont utilisées pour implémenter le réactif en JS. Notre stratégie basée sur l'utilisation de Proxy est inspirée de la stratégie de [Vue](https://vuejs.org/) (comme expliqué [ici](https://vuejs.org/guide/extras/reactivity-in-depth.html#how-reactivity-works-in-vue)), mais est évidemment très simplifiée en comparaison.
 
 
 
