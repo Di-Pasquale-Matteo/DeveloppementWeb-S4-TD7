@@ -651,13 +651,14 @@ Débrouillez-vous! Voici quand même quelques indications.
 Vous pouvez commencer par vous rappeler à quoi ressemble `element.style` pour un élément du DOM et comment fonctionne `data-stylefun` dans notre bibliothèque.
 Ensuite, en vous inspirant de `data-textfun`, vous pourrez utiliser `Object.assign` pour faire fonctionner `data-stylefun`. Si vous faites ça correctement, le rectangle jaune devrait s'afficher.
 
-**data-htmlfun (difficile !):**
+**data-htmlfun (plus difficile !):**
 Le fonctionnement est similaire à `textfun`, mais avec deux subtilités. Premièrement, il faut utiliser `innerHTML` à la place de `textContent`.
 
 La seconde difficulté, c'est que si l'on veut pouvoir utiliser du `HTML` qui contient nos attributs spéciaux, il faut s'assurer qu'après chaque modification réactive du `HTML` les nouvelles dépendances potentielles sont détectées et que les anciennes dépendances qui correspondent à des variables qui n'existent plus sont supprimées.
 On ne peut pas simplement relancer `startReactiveDom()`, sinon les dépendances seront enregistrées en double (ce qui va ralentir le site, mais aussi créer des bugs par exemple avec les *listeners* enregistrés en plusieurs exemplaires). Une solution simple, mais très inefficace, serait de séparer les dépendances du DOM des autres dépendances et de les recalculer à chaque fois (c'est-à-dire vider les dépendances enregistrées et lancer `startReactiveDom()`).
 
 Une solution un peu plus efficace est de changer `startReactiveDom()` en `startReactiveDom(subDOM=document)` pour qu'elle prenne un argument optionnel. Cet argument nous dit dans quelle partie du DOM on doit détecter les dépendances (et donc utiliser `subDOM.querySelectorAll`). Ensuite, si l'on modifie le `innerHTML` d'un élément `element` on peut appeler `startReactiveDom(element)`. Pour éviter de détecter en plusieurs exemplaires certaines dépendances, il faudrait aussi faire tous les `querySelectorAll` de `startReactiveDom()` avant de modifier le `HTML`.
+Notez que cette solution ne supprime pas les anciennes dépendances qui correspondent à du HTML qui aurait disparu.
 
 
 **Le morpion devrait maintenant fonctionner avec votre version de la bibliothèque.**
