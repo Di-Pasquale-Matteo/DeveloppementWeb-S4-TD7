@@ -309,7 +309,7 @@ Vous allez principalement modifier `reactive.js`, mais prenez le temps d'expéri
     ```
     pour pouvoir commencer à écrire votre version de la bibliothèque dans le fichier `reactive.js`. Quelle erreur constatez-vous en regardant la console du navigateur ?
 
-1.  L'erreur obtenue dans la console du navigateur nous indique que le fichier `cuboid.js` essaie d'importer des variables qui ne sont pas exportées par `reactive.js`. Hors, le concept des modules est justement que **seules les variables/fonctions/objets/classes exportées dans un fichier sont importables dans un autre fichier**. On va donc devoir exporter nos trois fonctions dans le fichier `reactive.js`.
+1.  L'erreur obtenue dans la console du navigateur nous indique que le fichier `cuboid.js` essaie d'importer des variables qui ne sont pas exportées par `reactive.js`. Or le concept des modules est justement que **seules les variables/fonctions/objets/classes exportées dans un fichier sont importables dans un autre fichier**. On va donc devoir exporter nos trois fonctions dans le fichier `reactive.js`.
     Pour cela, on peut simplement ajouter à la fin du fichier `reactive.js` la ligne
     
     ```js
@@ -419,7 +419,7 @@ function applyAndRegister(effect){
 }
 
 function trigger(){
-    // parcours registeredEffects pour appliquer tous les effets enregistrés.
+    // parcourt registeredEffects pour appliquer tous les effets enregistrés.
 }
 
 function reactive(passiveObject, name) {
