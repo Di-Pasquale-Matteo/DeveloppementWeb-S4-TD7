@@ -539,7 +539,7 @@ Vu que notre bibliothèque est imparfaite, enlevons ce bout s'il résout un prob
 	1. dans le setter, il faut faire l'appel à `trigger` **après** la mise à jour de la valeur (sinon, on va mettre à jour la page avant de changer la valeur). 
 	2. bien faire un `return` de `reactiveObject`.
 
-Ça y est, notre site fonctionne ! Prenez le temps de vérifier que vous comprenez ce que vous avez fait et profitez du moment... mais pas trop longtemps, car nous allons voir qu'il y a encore un gros problème.
+Ça y est, notre site fonctionne (sauf le style du rectangle jaune) ! Prenez le temps de vérifier que vous comprenez ce que vous avez fait et profitez du moment... mais pas trop longtemps, car nous allons voir qu'il y a encore un gros problème.
 
 
 ## Détecter les dépendances pour améliorer le réactif
