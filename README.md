@@ -661,7 +661,7 @@ Une solution un peu plus efficace est de changer `startReactiveDom()` en `startR
 Notez que cette solution ne supprime pas les anciennes dépendances qui correspondent à du HTML qui aurait disparu.
 
 
-**Le morpion devrait maintenant fonctionner avec votre version de la bibliothèque.**
+**Pour vérifier votre bibliothèque réactive, testez que le morpion fonctionne avec votre version de la bibliothèque. Testez en particulier les boutons de retour à un *round* précédent pour voir si votre code pour *data-htmlfun* est complet.**
 
 **data-srcvar ou  data-classfun:**
 Vous pouvez aussi définir vos propres `data-truc` qui pourraient permettre de rendre d'autres arguments dynamiques. Pourquoi pas un `data-srcvar` qui permet de changer le lien d'une image ? Ou un `data-classfun` qui permet de changer la liste des classes d'un élément (pour celui-là, réfléchissez bien à la bonne manière de le faire).
