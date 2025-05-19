@@ -28,7 +28,10 @@
       <p>Next player is: <span data-textvar="game.nextPlayer"></span></p>
       <p>The winner is: <span data-textvar="game.winner"></span> <p> 
       <p><button data-onclick="game.restart()">Restart</button> </p>
-      <p>Actuellement au round <span data-textvar="game.roundNumber"></span> <p> 
+      <p>Actuellement au round <span data-textvar="game.roundNumber"></span> <p>
+      <p>Revenir en arrière au round:
+        <span data-htmlfun="game.backRoundButtons()"></span>
+      </p>
     </aside>
   </body>
 </html> 

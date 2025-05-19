@@ -3,23 +3,23 @@
   <head>
     <meta charset="utf-8">  
     <title>Tester le réactif</title>
-    <link rel="stylesheet" type="text/css" href="css/style.css"> 
-    <script type="text/javascript" src="js/cuboid.js" defer> </script>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script type="module" src="js/cuboid.js"> </script>
   </head>
   <body>
-    <h1>Volume: <span id="volume">24</span>m³</h1>
-    <p>Length: <span id="cuboidLength">2</span>m
-      <button onclick="cuboid.decrLength()">-</button>
-      <button onclick="cuboid.incrLength()">+</button>
+    <h1>Volume: <span data-textfun="cuboidHTML.volume()"></span>m³</h1>
+    <p>Length: <span id="cuboidLength" data-textvar="cuboidHTML.length"></span>m
+      <button data-onclick="cuboidHTML.decrLength()">-</button>
+      <button data-onclick="cuboidHTML.incrLength()">+</button>
     </p>
-    <p>Width: <span id="cuboidWidth">3</span>m
-      <button onclick="cuboid.decrWidth()">-</button>
-      <button onclick="cuboid.incrWidth()">+</button>
+    <p>Width: <span id="cuboidWidth" data-textvar="cuboidHTML.width"></span>m
+      <button data-onclick="cuboidHTML.decrWidth()">-</button>
+      <button data-onclick="cuboidHTML.incrWidth()">+</button>
     </p>
-    <p>Height: <span id="cuboidHeight">4</span>m
-      <button onclick="cuboid.decrHeight()">-</button>
-      <button onclick="cuboid.incrHeight()">+</button>
+    <p>Height: <span id="cuboidHeight" data-textvar="cuboidHTML.height"></span>m
+      <button data-onclick="cuboidHTML.decrHeight()">-</button>
+      <button data-onclick="cuboidHTML.incrHeight()">+</button>
     </p>
-    <div id="yellowRectangle"></div>
+    <div id="yellowRectangle" data-stylefun="cuboidHTML.monStyle()"></div>
   </body>
 </html> 

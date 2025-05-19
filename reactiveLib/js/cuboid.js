@@ -1,4 +1,4 @@
-import {applyAndRegister, reactive, startReactiveDom} from "./reactiveMinified.js";
+import {applyAndRegister, reactive, startReactiveDom} from "./reactive.js";
 
 let cuboid = reactive({
   length: 2, 
@@ -36,6 +36,6 @@ let cuboid = reactive({
   }
 }, "cuboidHTML");
   
-// applyAndRegister(()=>{cuboid.volume = cuboid.length * cuboid.width * cuboid.height});
+applyAndRegister(()=>{cuboid.volume = cuboid.length * cuboid.width * cuboid.height});
 
 startReactiveDom();

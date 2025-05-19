@@ -1,45 +1,33 @@
-const yellowRectangle = document.getElementById("yellowRectangle");
-let cuboid = {
+import {applyAndRegister, reactive, startReactiveDom} from "./reactiveMinified.js";
+
+let cuboid = reactive({
   length: 2, 
   width : 3,
   height: 4,
-  setVolume: function (){ 
-    const areaElement = document.getElementById("volume");
-    areaElement.textContent = this.length * this.width * this.height;
+  volume: function () {
+    return this.length * this.width * this.height;
+  },
+  monStyle: function () {
+    return {width:10*this.width+'px',height:10*this.height + 'px'};
   },
   incrLength: function (){
     this.length++;
-    document.getElementById("cuboidLength").textContent = this.length;
-    this.setVolume();
   },
   decrLength: function (){
     this.length--;
-    document.getElementById("cuboidLength").textContent = this.length;
-    this.setVolume();
   },
   incrWidth: function (){
     this.width++;
-    document.getElementById("cuboidWidth").textContent = this.width;
-    yellowRectangle.style.width=10*this.width+"px";
-    this.setVolume();
   },
   decrWidth: function (){
     this.width--;
-    document.getElementById("cuboidWidth").textContent = this.width;
-    yellowRectangle.style.width=10*this.width+"px";
-    this.setVolume();
   },
   incrHeight: function (){
     this.height++;
-    document.getElementById("cuboidHeight").textContent = this.height;
-    yellowRectangle.style.height=10*this.height+"px";
-    this.setVolume();
   },
   decrHeight: function (){
     this.height--;
-    document.getElementById("cuboidHeight").textContent = this.height;
-    yellowRectangle.style.height=10*this.height+"px";
-    this.setVolume();
   },
-};
+}, "cuboidHTML");
 
+startReactiveDom();
